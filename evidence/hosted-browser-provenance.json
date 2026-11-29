@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-11-29T21:16:44.640771+00:00",
+  "run": "https://github.com/Michaelhoang8/palette-proof/actions/runs/46311022210",
+  "source_commit": "0b3d21686a786417bbe9f3bc6c6c00caefe4730c",
+  "conclusion": "success",
+  "artifact": "actual-browser-checks",
+  "method": "Exact files downloaded from the completed GitHub Actions artifact with gh run download; no local browser run substituted.",
+  "files": [
+    {
+      "path": "evidence/hosted-browser-checks.json",
+      "bytes": 658,
+      "sha256": "d717c349ad6a86169c7e9ad8d732f73f7ce9e9fed556265e65192e7d1e72fd24"
+    },
+    {
+      "path": "evidence/hosted-axe-chrome.json",
+      "bytes": 543631,
+      "sha256": "3b341875b24b3b4c375e394ef0695448fffdc20135fb7f946cdac4508a4d76cc"
+    }
+  ],
+  "scope": "Hosted Chromium automation and selected axe rules on app chrome; intentional color specimens excluded. No complete accessibility conformance or assistive-technology assessment."
+}

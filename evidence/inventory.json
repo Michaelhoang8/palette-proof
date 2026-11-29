@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-29T21:14:12.013093+00:00",
+  "recorded_utc": "2026-11-29T21:16:44.917606+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6949,
-      "sha256": "0c65a60d9b15767b6211bcbf6ae72f9d4b4593ca3b3952945c1a5ee3971382be",
+      "bytes": 7132,
+      "sha256": "9a2f3f8e859b39a0c7552feb90c30e6632835e624c1f26bfc64cfdcc37074388",
       "hash_policy": "utf8-lf"
     },
     {
@@ -75,8 +75,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 3462,
-      "sha256": "3068f5f41b87867d160557ed89df6b2512981d61e31a0973d9da920048e2d94b",
+      "bytes": 3621,
+      "sha256": "bfe9c8dbbdcf23abb3148eae7a556f32a9782d8f581660d679c89ad051a829c4",
       "hash_policy": "utf8-lf"
     },
     {
@@ -136,7 +136,7 @@
     {
       "path": "docs/screenshots/manifest.json",
       "bytes": 4808,
-      "sha256": "0a6eedfaade645e97a509debb3ff2a10fafe963a8749c10fe89cf28e0159c9ce",
+      "sha256": "0c97c34a3a0f76d8e0eafeb5e85412e591896c29b32ec2ae98c8735c5f5507a1",
       "hash_policy": "utf8-lf"
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 5594,
-      "sha256": "b02e259e16ba48d0f5e43ae3a96d7b0d762e38660cf1fbb5f733fb03587c1d62",
+      "bytes": 5583,
+      "sha256": "0758191996c35c00a401b94e3fd166b8419b9eef0edf91f2b6c4e865b9d7e9a7",
       "hash_policy": "utf8-lf"
     },
     {
@@ -227,6 +227,24 @@
       "path": "evidence/delivery-checks.json",
       "bytes": 305,
       "sha256": "7c3817217c74ceb7de0785eac60f96eea6cabff86c0b4b20b19c73eff3ab9921",
+      "hash_policy": "utf8-lf"
+    },
+    {
+      "path": "evidence/hosted-axe-chrome.json",
+      "bytes": 543631,
+      "sha256": "3b341875b24b3b4c375e394ef0695448fffdc20135fb7f946cdac4508a4d76cc",
+      "hash_policy": "utf8-lf"
+    },
+    {
+      "path": "evidence/hosted-browser-checks.json",
+      "bytes": 658,
+      "sha256": "d717c349ad6a86169c7e9ad8d732f73f7ce9e9fed556265e65192e7d1e72fd24",
+      "hash_policy": "utf8-lf"
+    },
+    {
+      "path": "evidence/hosted-browser-provenance.json",
+      "bytes": 952,
+      "sha256": "85a4233bcd620da8ddde91650a4c75e27dc8b35031f0c5f23d28269091ac010b",
       "hash_policy": "utf8-lf"
     },
     {

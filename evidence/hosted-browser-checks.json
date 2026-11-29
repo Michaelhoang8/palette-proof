@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "engine": "actual Chromium via Playwright",
+  "axe_version": "4.14.1",
+  "axe_violations": 0,
+  "axe_scope": "Application chrome, excluding intentionally varied contrast specimens. No complete WCAG or assistive-technology conformance claim.",
+  "keyboard_checks": [
+    "skip link",
+    "native dialog Escape and focus return"
+  ],
+  "workflows": [
+    "token alias impact",
+    "save revision",
+    "two-browser stale conflict",
+    "actual saved report download",
+    "duplicate-key import rejection",
+    "manual evidence required",
+    "390 px reflow",
+    "legal object-canvas import and rendered trace"
+  ],
+  "page_errors": []
+}

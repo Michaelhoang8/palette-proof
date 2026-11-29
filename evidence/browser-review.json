@@ -40,7 +40,7 @@
     },
     {
       "step": "Keyboard and focus",
-      "observed": "At 1440×1000, Shift+Tab from the dependency disclosure focused Continue on the Body on dark specimen. A visible 3px yellow outline and focus-visible state were checked. Enter activated the control and changed the status message."
+      "observed": "At 1440\u00d71000, Shift+Tab from the dependency disclosure focused Continue on the Body on dark specimen. A visible 3px yellow outline and focus-visible state were checked. Enter activated the control and changed the status message."
     },
     {
       "step": "Manual scope",
@@ -52,7 +52,7 @@
     },
     {
       "step": "Mobile",
-      "observed": "390×844 viewport, 375px document, no document horizontal overflow. Navigation/context strips and ratio matrix retain intentional internal horizontal scrolling. The actual dependency trace was opened and captured."
+      "observed": "390\u00d7844 viewport, 375px document, no document horizontal overflow. Navigation/context strips and ratio matrix retain intentional internal horizontal scrolling. The actual dependency trace was opened and captured."
     },
     {
       "step": "Legacy",
@@ -71,7 +71,7 @@
   "download_verification": "evidence/browser-export-verification.json",
   "accessibility_limit": "Observed control behavior and recorded manual notes are bounded evidence, not whole-application WCAG or assistive-technology conformance.",
   "local_recording": false,
-  "hosted_browser_ci": "Authored separately; this CUA record does not claim a completed hosted run.",
+  "hosted_browser_ci": "Completed in run 46311022210 at source 0b3d216; exact downloaded evidence is separate in hosted-browser-provenance.json.",
   "hosted_ci_followup": {
     "failed_run": 46310229497,
     "completed_before_failure": [
@@ -81,7 +81,7 @@
     ],
     "failure": "Exact label lookup for Token included wrapped select option text and timed out.",
     "fix": "Shared Select now binds aria-labelledby to its visible caption span; accessible name is explicitly the caption. Visual appearance and existing screenshots unchanged.",
-    "status": "Fix authored and local command checks rerun; hosted browser success must be verified by the next run."
+    "status": "Resolved; hosted browser run 46311022210 passed."
   },
   "hosted_ci_manual_followup": {
     "failed_run": 46310765048,
@@ -95,6 +95,6 @@
       "duplicate-key import rejection",
       "empty manual evidence rejection"
     ],
-    "status": "Test-only fix; next hosted run establishes full completion."
+    "status": "Resolved; hosted browser run 46311022210 passed."
   }
 }
