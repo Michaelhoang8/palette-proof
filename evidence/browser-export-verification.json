@@ -1,0 +1,39 @@
+{
+  "executed_utc": "2026-11-29T21:00:12.785272+00:00",
+  "passed": true,
+  "method": "Independent stdlib source extraction, alias/compositing/threshold checks; optional read-only direct SQLite comparison. No proof modules imported.",
+  "scope": "Verifies retained browser-download contents and preservation of the exact scoped manual notes, not the truth of a complete accessibility assessment.",
+  "exports": [
+    {
+      "revision": 3,
+      "file": "evidence/browser-revision-3.json",
+      "bytes": 40702,
+      "sha256": "840abac6e62cb0fb4d663f3f4e3a47c6b44e4071e19d3ce4c65a43f7bb1b31c2",
+      "maximum_numerical_error": 1.7763568394002505e-15,
+      "manual_statuses": {
+        "color-cues": "not_assessed",
+        "focus": "not_assessed",
+        "keyboard": "not_assessed",
+        "names": "not_assessed",
+        "reflow": "not_assessed"
+      },
+      "exact_database_match": true
+    },
+    {
+      "revision": 4,
+      "file": "evidence/browser-revision-4.json",
+      "bytes": 41608,
+      "sha256": "4a79a76c5e8cb9d094d164d6294c9fc8e19bf98f50a36842929c80be7d9d6fc6",
+      "maximum_numerical_error": 1.7763568394002505e-15,
+      "manual_statuses": {
+        "color-cues": "not_assessed",
+        "focus": "observed_pass",
+        "keyboard": "observed_pass",
+        "names": "not_assessed",
+        "reflow": "not_assessed"
+      },
+      "exact_database_match": true
+    }
+  ],
+  "verifier_sha256_lf": "1f7a3b0e244e70fd06d0fdec5cee798e37512b26a775300644e728f3ae81cbb4"
+}

@@ -1,0 +1,29 @@
+test_actual_export_and_rehashed_mutations (test_browser_export.BrowserExportOracleTests.test_actual_export_and_rehashed_mutations) ... ok
+test_alias_edit_reports_transitive_impact (test_review.ColorTests.test_alias_edit_reports_transitive_impact) ... ok
+test_alias_failures_and_cached_depth_limit (test_review.ColorTests.test_alias_failures_and_cached_depth_limit) ... ok
+test_color_and_numeric_bounds (test_review.ColorTests.test_color_and_numeric_bounds) ... ok
+test_document_rejects_unsupported_and_malformed_inputs (test_review.ColorTests.test_document_rejects_unsupported_and_malformed_inputs) ... ok
+test_dtcg_subset_inherited_type_and_alias (test_review.ColorTests.test_dtcg_subset_inherited_type_and_alias) ... ok
+test_published_source_and_alias_extraction (test_review.ColorTests.test_published_source_and_alias_extraction) ... ok
+test_standard_endpoints_and_compositing (test_review.ColorTests.test_standard_endpoints_and_compositing) ... ok
+test_strict_json_duplicate_nonfinite_and_trailing (test_review.ColorTests.test_strict_json_duplicate_nonfinite_and_trailing) ... ok
+test_thresholds_do_not_round_and_css_point_boundary (test_review.ColorTests.test_thresholds_do_not_round_and_css_point_boundary) ... ok
+test_actual_http_contract_and_export (test_review.PersistenceTests.test_actual_http_contract_and_export) ... ok
+test_concurrent_revision_fence (test_review.PersistenceTests.test_concurrent_revision_fence) ... ok
+test_failed_commit_rolls_back_receipt_and_revision (test_review.PersistenceTests.test_failed_commit_rolls_back_receipt_and_revision) ... ok
+test_reopen_integrity_and_immutable_history (test_review.PersistenceTests.test_reopen_integrity_and_immutable_history) ... ok
+test_save_retry_and_key_mismatch (test_review.PersistenceTests.test_save_retry_and_key_mismatch) ... ok
+test_workspace_fence (test_review.PersistenceTests.test_workspace_fence) ... ok
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 15:00:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:00:13] "GET / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.327s
+
+OK

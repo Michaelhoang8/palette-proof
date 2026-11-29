@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/cds-snc/gcds-tokens",
+  "commit": "0449b1744d12bf83a78583da77d46441e4efbb98",
+  "package_version": "1.6.0",
+  "retrieved_utc": "2026-11-29T20:23:48.223896+00:00",
+  "license": "MIT; original source LICENSE retained",
+  "selection": "Complete base/color and global/color files only. Component tokens and non-color global tokens excluded. Usage relationships are authored fixtures, not official GC components.",
+  "files": [
+    {
+      "source_path": "tokens/base/color/tokens.json",
+      "path": "sources/gcds/base-color.json",
+      "url": "https://raw.githubusercontent.com/cds-snc/gcds-tokens/0449b1744d12bf83a78583da77d46441e4efbb98/tokens/base/color/tokens.json",
+      "bytes": 8719,
+      "sha256": "56e75156e03659d22b19f6693b13fbaac41f541838fb6d8bf6795f6694d2f32b"
+    },
+    {
+      "source_path": "tokens/global/color/tokens.json",
+      "path": "sources/gcds/global-color.json",
+      "url": "https://raw.githubusercontent.com/cds-snc/gcds-tokens/0449b1744d12bf83a78583da77d46441e4efbb98/tokens/global/color/tokens.json",
+      "bytes": 3148,
+      "sha256": "587ac76475ba094ad9b52650565f3e56cf9e40144db01be4f62f8275d1b9974e"
+    },
+    {
+      "source_path": "LICENSE",
+      "path": "sources/gcds/LICENSE",
+      "url": "https://raw.githubusercontent.com/cds-snc/gcds-tokens/0449b1744d12bf83a78583da77d46441e4efbb98/LICENSE",
+      "bytes": 1113,
+      "sha256": "1e9b2aed60124695f395a69688db35a2f1428a366841e4dc31cedc9ae9170f37"
+    },
+    {
+      "source_path": "package.json",
+      "path": "sources/gcds/package.json",
+      "url": "https://raw.githubusercontent.com/cds-snc/gcds-tokens/0449b1744d12bf83a78583da77d46441e4efbb98/package.json",
+      "bytes": 710,
+      "sha256": "6cac67fc2f0387047ddac7457244f62929628efc367bd4b28fb490c2912ecb9b"
+    }
+  ]
+}

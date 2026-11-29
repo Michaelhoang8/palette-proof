@@ -1,0 +1,75 @@
+{
+  "reviewed_utc": "2026-11-29T21:01:28.462954+00:00",
+  "method": "Parent-agent actual CUA browser interactions with the running loopback service; implementation agent inspected saved matrix/mobile/legacy images without altering them.",
+  "preview": "http://127.0.0.1:8904/",
+  "passed": true,
+  "viewports": {
+    "main_desktop": [
+      1440,
+      1000
+    ],
+    "legacy": [
+      1280,
+      720
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_width": 375
+  },
+  "capture_dimensions_note": "JPEG dimensions reflect the browser content capture, not the full requested browser viewport; exact file dimensions are recorded in docs/screenshots/manifest.json.",
+  "fonts": {
+    "primary": "Bricolage Grotesque",
+    "data": "Geist Mono",
+    "main_primary_loaded": true,
+    "legacy_primary_loaded": true
+  },
+  "workflow": [
+    {
+      "step": "Source and baseline",
+      "observed": "134 authentic published tokens, two authored transparency fixtures and 18 authored usage contexts are explicitly distinguished. Initial failing trial context displayed its below-ratio result."
+    },
+    {
+      "step": "Authored context and alias change",
+      "observed": "Changed the Secondary on dark trial foreground to text.light, then color.white to #c5bdd1. The UI reported 133 unchanged published tokens and 12 changed contexts against revision 1. The focused-button context became 3.30:1, below its normal-text target. Saved as revision 2 with an explicit workflow-test note; publisher files unchanged."
+    },
+    {
+      "step": "Stale browser",
+      "observed": "A second browser restored color.white to #ffffff and saved revision 3. The first browser attempted a #d4cddd edit from revision 2, received a visible 409 stale-save conflict and retained its rejected draft. Reload showed only accepted revisions 1, 2 and 3."
+    },
+    {
+      "step": "Keyboard and focus",
+      "observed": "At 1440×1000, Shift+Tab from the dependency disclosure focused Continue on the Body on dark specimen. A visible 3px yellow outline and focus-visible state were checked. Enter activated the control and changed the status message."
+    },
+    {
+      "step": "Manual scope",
+      "observed": "Revision 4 records only those two explicitly scoped keyboard/focus observations. Accessible names, reflow and non-color cues remain not_assessed; the notes disclaim a full focus-order or assistive-technology audit."
+    },
+    {
+      "step": "Downloads",
+      "observed": "Actual attachment downloads for revisions 3 and 4 were retained as evidence/browser-revision-3.json and evidence/browser-revision-4.json. Separate independent verification matches every exported document/report/metadata field to read-only SQLite and recalculates aliases, ratios, thresholds and counts."
+    },
+    {
+      "step": "Mobile",
+      "observed": "390×844 viewport, 375px document, no document horizontal overflow. Navigation/context strips and ratio matrix retain intentional internal horizontal scrolling. The actual dependency trace was opened and captured."
+    },
+    {
+      "step": "Legacy",
+      "observed": "Preserved Odd cycle example has five vertices and five edges, proves chromatic number 3, and displays a valid three-color assignment despite a requested palette of two. Light vertex labels are legible on the dark canvas."
+    }
+  ],
+  "console": {
+    "final_warning_count": 0,
+    "final_error_count": 0
+  },
+  "resolved_during_review": [
+    "Matrix identifiers no longer break mid-word; an internal scroll region preserves complete names.",
+    "Legacy vertex letters now use a light fill distinct from the dark numbers inside pastel circles."
+  ],
+  "nonvisual_followups": "Final object-canvas compatibility and latest-comparison-response fences followed the earliest main captures. Later manual/mobile captures use that bundle. No numerical engine change.",
+  "download_verification": "evidence/browser-export-verification.json",
+  "accessibility_limit": "Observed control behavior and recorded manual notes are bounded evidence, not whole-application WCAG or assistive-technology conformance.",
+  "local_recording": false,
+  "hosted_browser_ci": "Authored separately; this CUA record does not claim a completed hosted run."
+}

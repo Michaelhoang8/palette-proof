@@ -1,0 +1,20 @@
+{
+  "verified_utc": "2026-11-29T20:23:48.415268+00:00",
+  "employer": "Ping Identity",
+  "title": "Staff UX Engineer",
+  "location": "CAN - Vancouver, BC - Hybrid",
+  "url": "https://job-boards.greenhouse.io/pingidentity/jobs/8936646002",
+  "official_api": "https://boards-api.greenhouse.io/v1/boards/pingidentity/jobs/8936646002",
+  "api_response_sha256": "5ed15c56267253dbaada0970da8b6c2d24abd0814a6785157f1a006cdb598fc6",
+  "first_published": "2026-11-25T12:11:34-05:00",
+  "updated_at": "2026-11-25T12:11:34-05:00",
+  "status": "Live official detail and application form read on verification date. No application submitted.",
+  "seniority": "Staff; 6+ years required. Technical stretch reference, not entry-level fit.",
+  "summary": "Build reusable design-system components, translate design intent into accessible web UI, maintain token/component guidance, and improve accessibility, performance and testing practices. React/TypeScript, design tokens and shared component architecture are requested.",
+  "project_mapping": {
+    "tokens": "Pinned Canadian public token snapshot; strict color/alias import, documented component usage and change impact.",
+    "accessible_components": "React/TypeScript reviewer with keyboard-operable controls, visible focus, semantic forms and bounded specimen contexts.",
+    "testing": "Independent arithmetic/source oracle, threshold/failure regressions, versioned evidence and CI; manual checks recorded separately."
+  },
+  "limits": "No claim of employment, cross-team production adoption, Chromatic deployment or complete WCAG conformance. No AI API or Figma integration."
+}

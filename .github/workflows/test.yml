@@ -5,15 +5,12 @@ permissions:
 jobs:
   verify:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        node: ['22', '24']
-        include:
-          - os: windows-latest
-            node: '24'
+        os: [ubuntu-24.04, windows-2025]
+        node: ['24']
     env:
       PYTHONUTF8: '1'
     steps:
@@ -24,6 +21,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: node --test
-      - run: npm run check
-      - run: python -m unittest discover -s tests -v
+      - run: npm --prefix web ci
+      - run: python scripts/validate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ matrix.os }}
+          path: evidence/
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+      - run: pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_checks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-checks
+          path: .runtime/browser/

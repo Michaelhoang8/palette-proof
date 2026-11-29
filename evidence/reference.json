@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "seed": 81927,
+  "actual_published_tokens": 134,
+  "authored_tokens": 2,
+  "declared_usage_pairs": 18,
+  "matrix_cells": 64,
+  "randomized_alpha_contexts": 2000,
+  "threshold_boundaries": 96,
+  "maximum_absolute_ratio_difference": 3.552713678800501e-15,
+  "fixture_sha256": "cadf0c5f2d0f25aa4f8fc9a73ab655dabc8eb76ecf8e0f497669302c673bd929",
+  "scope": "Independent JS source extraction and scalar arithmetic versus actual Python engine. Controlled random contexts and usage pairs are authored fixtures, not observed page defects.",
+  "executed_utc": "2026-11-29T21:00:15.285Z",
+  "source_sha256": {
+    "proof/analysis.py": "bbfd0d25e759001ccaf4189f38f8a128a46f3868a79aed83d5cd95e89829d5ab",
+    "proof/contract.py": "d06fe20781fdffbd7fa24a7f0a50966889e4632b15e78d6e061e5febebf5ac6b",
+    "proof/source.py": "604b12964e08f13ab6488376cab500d065fc49413020be6a5650f767fc039f22",
+    "scripts/analysis_batch.py": "d3885393ea9627e136d8cb94b57038f74d3a939cde063cb3af952102a2f06e01",
+    "scripts/reference.mjs": "577183009dd5568168fcbe19e5d31f5d860c4d7098fa7a90f59248f4600adb00",
+    "sources/study.json": "60e92ed766485395e0710e3886e1b9dd900ceba7a2daba9daddc4f6252390848"
+  }
+}

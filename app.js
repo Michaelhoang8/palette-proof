@@ -136,7 +136,7 @@ function run(raw, remember = true) {
 function renderGraph() {
   const graph = $("graph");
   graph.replaceChildren();
-  graph.append(shape("rect", { width: 620, height: 540, fill: "#f6f7fb" }));
+  graph.append(shape("rect", { width: 620, height: 540, fill: "#17151c" }));
   graph.append(
     shape("title", {}, `Verified ${result.upperBound}-color assignment`),
   );
@@ -167,7 +167,7 @@ function renderGraph() {
         y1: p.y,
         x2: q.x,
         y2: q.y,
-        stroke: witness ? "#956779" : incident ? "#a997a2" : "#b8bfd2",
+        stroke: witness ? "#956779" : incident ? "#a997a2" : "#6d6279",
         "stroke-width": witness ? 3 : incident ? 1.8 : 1,
         opacity: witness || incident ? 1 : 0.85,
       }),
@@ -205,7 +205,7 @@ function renderGraph() {
           ? "#292f49"
           : neighbors.includes(entry.vertex)
             ? "#a997a2"
-            : "#f6f7fb",
+            : "#17151c",
         "stroke-width": chosen ? 3 : 2,
       }),
     );
@@ -216,7 +216,7 @@ function renderGraph() {
           x: p.x,
           y: p.y + 4,
           "text-anchor": "middle",
-          "font-family": "Arial",
+          "font-family": "Bricolage,sans-serif",
           "font-size": 12,
           fill: "#292f49",
           "pointer-events": "none",
@@ -231,9 +231,9 @@ function renderGraph() {
           x: p.x,
           y: p.y + 42,
           "text-anchor": "middle",
-          "font-family": "Consolas,monospace",
-          "font-size": 11,
-          fill: "#292f49",
+          "font-family": "Geist Mono,monospace",
+          "font-size": 14,
+          fill: "#f2def4",
           "pointer-events": "none",
         },
         entry.vertex,
@@ -261,9 +261,9 @@ function renderGraph() {
         x: 310,
         y: 528,
         "text-anchor": "middle",
-        "font-family": "Arial",
-        "font-size": 10,
-        fill: "#907f88",
+        "font-family": "Bricolage,sans-serif",
+        "font-size": 12,
+        fill: "#d3bcd4",
       },
       "Numbers identify color groups · dashed rings mark clique vertices",
     ),

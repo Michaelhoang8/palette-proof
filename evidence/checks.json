@@ -1,0 +1,107 @@
+{
+  "executed_utc": "2026-11-29T21:00:16.015494+00:00",
+  "passed": true,
+  "source_sha256": {
+    ".github/workflows/test.yml": "a8885a9fca9f5a0130b6f6de006359f778f8ebab148f8de04c0c1d01feb1329c",
+    "app.js": "5fffecad74740806776962a5410bf751a2f8434fa9a753a9eec6006964943d38",
+    "core.js": "7dbdddc2b9cc625bb2757fb518488ab74fa31f7dc9a28ab116e5be842033332f",
+    "index.html": "badeadf75d04e97ed6ed48b0ff128de551f13d36d2ece051dd2219b27574671b",
+    "proof/__init__.py": "e83b0b6d73504fa35e144ce339e7f66d58cb096b9c67087cc59c72c5cac70be5",
+    "proof/analysis.py": "bbfd0d25e759001ccaf4189f38f8a128a46f3868a79aed83d5cd95e89829d5ab",
+    "proof/contract.py": "d06fe20781fdffbd7fa24a7f0a50966889e4632b15e78d6e061e5febebf5ac6b",
+    "proof/server.py": "3e69c4b611e68fe446f6d995a8d014efd26ee15a11e6cd8df925603fe622c91a",
+    "proof/source.py": "604b12964e08f13ab6488376cab500d065fc49413020be6a5650f767fc039f22",
+    "proof/store.py": "4b8b2d16548b3059a2b0115c6a1954da825f8b39ad18e5a3affebe1f29faa88f",
+    "run.py": "5d929905baf331a2d12e5c9b3319c67304c898576dee13b8894cf56547fcafbb",
+    "scripts/analysis_batch.py": "d3885393ea9627e136d8cb94b57038f74d3a939cde063cb3af952102a2f06e01",
+    "scripts/browser_checks.py": "b48db9cacf8bd56079f8bb7293623c84cd2650a61b03fbb8666b1aaebeaa3ccf",
+    "scripts/check_sources.py": "c7574f4bca77076ca81d49f019aa2b111e1023c66a09e5568e39a5eca3fb9dfc",
+    "scripts/finalize_evidence.py": "c753775de6ab7e85f43a4c1170976c003009670082be47a68972f2e16d2d9941",
+    "scripts/reference.mjs": "577183009dd5568168fcbe19e5d31f5d860c4d7098fa7a90f59248f4600adb00",
+    "scripts/validate.py": "ce2c7d9cf9b21c336640a75f90e6e01c8b6f6c3320166fa8eae661d0ec193a1a",
+    "scripts/verify_browser_exports.py": "1f7a3b0e244e70fd06d0fdec5cee798e37512b26a775300644e728f3ae81cbb4",
+    "style.css": "4fd65c437741593986013b2d1f56a647bd4a4b9574fd24b089cf7c75b3c7f85b",
+    "tests/core.test.js": "8e76979a608d0394c7d32641a4268f6befba3c96ac135e51d51c8877f00b7c2e",
+    "tests/reference.test.mjs": "57f6ea6379de25cf7f2f58542bd92c46d73197cdb162a11d674fe2f9e99cc56d",
+    "tests/test_browser_export.py": "6c18fe2bd4d77d0ca222c9cfcc0b01e1f5cba60dab3a6a6444fee2d6987a2d9e",
+    "tests/test_review.py": "09300c576cf5acf191f3703e481b34dbd6281e9ff34eb447c574f19e702b15c3",
+    "tests/test_server.py": "698fb26fbfce5370f2870449a9c479207907ca793eb08e98b1f3e47e07b33aa1",
+    "web/index.html": "59471d5e39d622d7107e458a65eb26694029e3310369f1b5be2ddd61b910f2ed",
+    "web/package-lock.json": "e0530211f06f2df0c7f02e891fd89a3673547273d995f082a60907f08ec0da3a",
+    "web/package.json": "3d45e418f4a22165b8ce1e92d745c591e8cdc5f8b62546a2c4c4a51332b517d2",
+    "web/src/env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "web/src/main.tsx": "b954873347e43ca1460653ac37b1c5552a666f951abaf51e2d6d637e4eed2827",
+    "web/src/style.css": "b16225cf142f104d3183edccce2c690c3fbb0db56d5066c74d0156c84747314b",
+    "web/tsconfig.json": "59c9ca164e0dac2852f7d27a83f29aed730d586a4a680c50806068d970371e42",
+    "worker.js": "918dc05bcade8378cd4e8b3a4cd3ddd951539bd8fad7e072824c59c315cfe9df"
+  },
+  "source_hash_policy": "UTF-8 text normalized to LF",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/check_sources.py"
+      ],
+      "exit_code": 0,
+      "log": "evidence/sources.log",
+      "log_sha256": "6fb8b62194d078ac5b204233ab2bb31d8546df9c6b892ca4bea14987d8312a0c"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "evidence/python.log",
+      "log_sha256": "17ebea366b695a3f0d6786c6ac3376c0e860e5d661541ec1b8cf935ca824efdb"
+    },
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "log": "evidence/node.log",
+      "log_sha256": "fa5e8c258edb17fe526196faa1b46403a8e788fbb57440024cfd6f298495f566"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "evidence/syntax.log",
+      "log_sha256": "9c0e97bba03aa743e6e49bbdc87e84deb92454a755a688afeeca77944f48482f"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/reference.mjs"
+      ],
+      "exit_code": 0,
+      "log": "evidence/reference.log",
+      "log_sha256": "8d5c42551ae9c4b0056d3bf3b97c4559244b95fd4bfb73b0266003d586b3a7f5"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "evidence/build.log",
+      "log_sha256": "804a763c2f71c60ebb93eef22eafe97c8d5d24beec7350085076a89b13fbb835"
+    }
+  ],
+  "browser_scope": "Browser CI script is authored separately. Local interactive CUA and screenshots are performed by root agent; these command checks do not claim browser coverage."
+}

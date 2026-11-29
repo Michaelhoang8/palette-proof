@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-11-29T21:05:50.717095+00:00",
+  "method": "Original parent-agent CUA JPEG captures of the running local application. No image editing or mocked screenshots.",
+  "browser_review": "../../evidence/browser-review.json",
+  "capture_scope": "The earlier source/specimen/failure/alias/history/conflict views precede the final nonvisual object-canvas compatibility and latest-comparison-response fences. Matrix captures include the nowrap refinement; final manual/mobile/legacy captures use the final bundle. Numerical engine behavior and source tokens are unchanged.",
+  "presentation_sha256_lf": {
+    "web/src/main.tsx": "b954873347e43ca1460653ac37b1c5552a666f951abaf51e2d6d637e4eed2827",
+    "web/src/style.css": "b16225cf142f104d3183edccce2c690c3fbb0db56d5066c74d0156c84747314b",
+    "web/index.html": "59471d5e39d622d7107e458a65eb26694029e3310369f1b5be2ddd61b910f2ed",
+    "proof/server.py": "3e69c4b611e68fe446f6d995a8d014efd26ee15a11e6cd8df925603fe622c91a",
+    "app.js": "5fffecad74740806776962a5410bf751a2f8434fa9a753a9eec6006964943d38",
+    "style.css": "4fd65c437741593986013b2d1f56a647bd4a4b9574fd24b089cf7c75b3c7f85b",
+    "index.html": "badeadf75d04e97ed6ed48b0ff128de551f13d36d2ece051dd2219b27574671b"
+  },
+  "views": [
+    {
+      "path": "docs/screenshots/source.jpg",
+      "description": "Actual source/scope dialog with pinned GC data and authored-fixture distinction.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 75198,
+      "sha256": "74de6389993cb70ae0997a07860202ca676155fe338bc5e157b9f2c54fdfa5d2"
+    },
+    {
+      "path": "docs/screenshots/specimen.jpg",
+      "description": "Actual saved initial text specimen and calculation controls.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 97658,
+      "sha256": "977e40cdd8595911c5c64a0cced1fb9551d9a59a6b0655a68a3c93988a0e1d68"
+    },
+    {
+      "path": "docs/screenshots/declared-failure.jpg",
+      "description": "Actual authored context below its declared ratio threshold.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 113689,
+      "sha256": "aa498d796b40047920fd0d3139f158835ec8f2859f5a988fde1ecb8ef6682b12"
+    },
+    {
+      "path": "docs/screenshots/matrix.jpg",
+      "description": "Actual token ratio matrix with complete unwrapped identifiers.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 116314,
+      "sha256": "25de51dd4447b0a8d0fe123688316aea71ff4c5b0166b66b97dac4f295632b6d"
+    },
+    {
+      "path": "docs/screenshots/alias-impact.jpg",
+      "description": "Actual shared color.white draft override: 133 unchanged source tokens and 12 changed contexts.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 116555,
+      "sha256": "4b5c46287cd759f368150be1cb31b0145ff86a42c16ce1f6ba00f140b80ec7ce"
+    },
+    {
+      "path": "docs/screenshots/conflict.jpg",
+      "description": "Actual second-browser stale save rejection with the unaccepted draft retained.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 116861,
+      "sha256": "a4fe29c015bb9c1bfba540720b35d9503f05f74e498cbbb72ec0dce7a61facee"
+    },
+    {
+      "path": "docs/screenshots/history.jpg",
+      "description": "Actual immutable saved revision history after the conflicting-browser workflow.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 120012,
+      "sha256": "399608bc66403cde758e03841d3b0da0d9a1ae19d6e5689dba1ce05a83deafe1"
+    },
+    {
+      "path": "docs/screenshots/manual-review.jpg",
+      "description": "Actual keyboard/focus observations with explicit limits; other categories remain unassessed.",
+      "width": 1425,
+      "height": 990,
+      "bytes": 129053,
+      "sha256": "2f7650c2d055ae02cbc32c59fa6eb92410cfa79cc158b8d1cc6eea0c8983f67c"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "description": "Actual narrow-viewport color review; matrix scroll stays within its own region.",
+      "width": 375,
+      "height": 812,
+      "bytes": 33332,
+      "sha256": "9cbd5acbc841bb08361bba55429e99c010afa46c66b86eb95bfa3695bcc4188b"
+    },
+    {
+      "path": "docs/screenshots/mobile-trace.jpg",
+      "description": "Actual mobile dependency trace with full ratio and foreground/background alias chains.",
+      "width": 375,
+      "height": 812,
+      "bytes": 31626,
+      "sha256": "8573e52467ca34ab997198e694e928f8326a9b19225b47adc14c26cc3b5c3cbb"
+    },
+    {
+      "path": "docs/screenshots/legacy.jpg",
+      "description": "Actual preserved graph-coloring workflow with the dark local-font presentation.",
+      "width": 1265,
+      "height": 712,
+      "bytes": 48183,
+      "sha256": "04ee727ce20ac6257f84ab17cdfe3aeb75fe58855a569894d84eba92e4785785"
+    }
+  ],
+  "local_recording": false
+}

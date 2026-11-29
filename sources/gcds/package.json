@@ -1,0 +1,31 @@
+{
+  "name": "@gcds-core/tokens",
+  "version": "1.6.0",
+  "author": "Government of Canada | Gouvernement du Canada",
+  "description": "GC Design System Tokens",
+  "homepage": "https://design-system.canada.ca/",
+  "main": "build.js",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "style-dictionary build",
+    "format": "npx prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cds-snc/gcds-tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/cds-snc/gcds-tokens/issues"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10",
+    "style-dictionary": "4.4.0"
+  },
+  "license": "MIT"
+}

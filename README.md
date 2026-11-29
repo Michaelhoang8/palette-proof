@@ -1,75 +1,69 @@
 # Palette Proof
 
-A graph-coloring workbench with verified assignments, clique witnesses, and bounded exact search. Explore conflict graphs without confusing a heuristic result or exhausted budget with a proven optimum.
+Inspect color-token usage, trace aliases, record manual accessibility observations, and save review revisions. The main workspace combines a large live specimen with an editable usage contract, a ratio matrix and an append-only review history. It runs locally with React, TypeScript, Python and SQLite.
 
-![Palette Proof inspecting a clique witness](docs/workbench.png)
-
-## Interface
-
-Graph, Evidence, and Source are separate workspace views. The graph opens immediately, with vertex selection and edge editing in a side inspector. Search bounds, color groups, traces, and exports live in Evidence. On narrow screens, the inspector follows the graph.
+The source is **134 published GC Design System color tokens**, pinned to version 1.6.0. Two transparency tokens and 18 usage contexts are clearly identified as authored study fixtures. The initial study has 13 contexts meeting their declared ratio, four below it and one declared inactive. These results describe the study, not the accessibility of the GC Design System or a government website.
 
 ## Run
 
-Python 3.10+ serves the application. No runtime dependencies or build step.
+Requires Python 3.11–3.13 and Node 24 with npm. No account, API key or external service is required at runtime.
 
 ```sh
-python run.py --port 8000
+npm --prefix web ci
+npm --prefix web run build
+python run.py --port 8904
 ```
 
-Open http://127.0.0.1:8000. The loopback server exposes only application assets. Solving runs in a browser worker; no graph data leaves the browser.
+Open **http://127.0.0.1:8904/**. The default database is `.runtime/reviews.sqlite`. Use `--database PATH` for a separate review workspace. Source and font files are bundled; npm is needed only to install build dependencies.
 
-## Features
+## Review a change
 
-- Interactive, keyboard-accessible graph with numbered color groups and neighbor inspection.
-- Explicit lower/upper bounds and feasible, impossible, or unresolved status for the requested palette.
-- Highlight a pairwise-verified clique witness.
-- Add/remove conflict edges and undo up to 30 graph/settings edits.
-- Inspect color groups, exact-search trials, and bounded assignment/backtrack/dead-end previews.
-- Export portable graph inputs, full solving evidence, assignment CSV, and standalone graph SVG.
-- Edit up to 24 named vertices and 276 undirected edges in JSON.
+1. Select a context, inspect its specimen and expand the calculation details. The foreground/background token chains and effective composited colors are retained in the report.
+2. Edit the declared role, text size, weight, target, canvas or selected token. A shared primitive can change several contexts through aliases; the changed-context count compares against the selected saved revision.
+3. Use **Token matrix** for exploratory ratios. Its fixed canvas and lack of usage-specific thresholds are explicit.
+4. Record keyboard, focus, accessible-name, reflow and non-color-cue observations in **Manual review**. A recorded pass or issue requires a note; unassessed checks never become automatic passes.
+5. Add a revision note and save. A stale browser cannot overwrite a newer revision. An identical uncertain save can be retried with the same key; a changed payload cannot reuse that key.
+6. Compare a historical revision and download its complete document, numerical report and hashes. Imports accept the review document or a documented, bounded DTCG color subset.
 
-The [default graph](docs/example.json) is the 11-vertex Mycielski construction from a five-cycle. It has 20 edges and no triangle, yet needs four colors. The solver starts with a two-vertex clique witness, rules out two and three colors, and verifies a four-color assignment using 28 search states. An [exported graph](docs/example-graph.svg) is included.
+Unsaved changes are held in the browser only. **Reload saved** deliberately discards them. A saved report is an immutable snapshot; it is distinct from an unsaved draft export.
 
-## How bounds are established
+## What the calculations mean
 
-1. A greedy saturation-first coloring provides a valid upper bound. At each step, choose the uncolored vertex with the most distinct neighbor colors, then largest degree, then earliest input position; assign the smallest available color.
-2. Greedy clique construction from each starting vertex provides a valid lower bound. This witness is not claimed to be a maximum clique.
-3. Exact backtracking tests unresolved color counts from the lower bound upward. It uses the same saturation-first vertex selection, fixes the clique to distinct colors, and introduces unused color labels in order to eliminate equivalent permutations.
-4. A completed unsuccessful search raises the lower bound. A successful assignment lowers the upper bound. Equal bounds prove the chromatic number. Budget exhaustion retains the unresolved interval.
+The engine resolves whole-token aliases, composites encoded sRGB foreground over background over an explicit opaque canvas, then computes WCAG relative luminance and contrast. It uses the unrounded ratio for AA/AAA decisions and the declared CSS text size/weight for large-text thresholds. Boundary checks cover one declared essential boundary against one adjacent color.
 
-Every reported assignment is checked against every edge, and every clique witness is checked pairwise. A requested palette is feasible when it is at least the verified upper bound, impossible when below the proven lower bound, and unresolved otherwise. The graph always displays the upper-bound assignment, even when the requested palette is too small.
+Contrast is one part of accessibility. This tool does not inspect a page DOM, establish focus area or occlusion, validate screen-reader behavior, inspect gradients/images, or certify WCAG conformance. Font rasterization and visual perception are outside the scalar color calculation. See the [numerical and import contract](docs/CONTRAST_CONTRACT.md).
 
-The budget counts entered partial-assignment search states across all trials, including terminal states. It ranges from 1 to 200,000. Event previews retain at most 200 events per trial; these previews are not complete proof certificates. Infeasibility is established by completed exhaustive search in this implementation. Inputs and search outcomes can be exported and rerun.
+## Evidence
 
-## Input
+`python scripts/validate.py` executes the retained checks and rewrites their command logs and source hashes. Current local evidence covers:
 
-```json
-{
-  "vertices": ["A", "B", "C"],
-  "edges": [["A", "B"], ["B", "C"], ["A", "C"]],
-  "palette": 2,
-  "budget": 50000
-}
-```
+- 17 Python tests: strict import, thresholds, alias ownership, transactional revisions, concurrent stale saves, integrity failures and actual HTTP boundaries.
+- 12 Node tests: the preserved graph solver tests plus mutations against an independently implemented JavaScript contrast/source oracle.
+- All 134 published tokens, 18 usage contexts, 64 matrix cells, 2,000 seeded compositing cases and 96 threshold combinations; maximum observed ratio difference `3.552713678800501e-15`.
+- TypeScript compilation and the actual Vite production build.
 
-Vertices use unique ASCII identifiers of at most 20 characters, starting with a letter. Loops, duplicate undirected edges, and unknown endpoints are rejected. Palette sizes range from 1 to 24. Imported files are limited to 100 KB. Raw color arrays in evidence are zero-based; assignment records and UI color numbers are one-based.
+[Executed checks](evidence/checks.json), [independent reference](evidence/reference.json), [baseline report](evidence/baseline-report.json) and [peer review](evidence/independent-review.json) retain the distinction between executed checks and authored browser CI. The browser workflow exercises actual Chromium, downloads, conflicting saves, keyboard focus and an axe scan of app chrome; intentionally varied contrast specimens are excluded from that scan. A zero-violation scan would not establish complete accessibility conformance.
 
-## Verification
+Actual CUA review exercised alias edits, two-browser conflicts, revision downloads, one keyboard/focus transition, mobile reflow and the preserved graph solver. [Browser observations](evidence/browser-review.json) and [independent download reconciliation](evidence/browser-export-verification.json) retain the exact scope. The latter matches both downloads to read-only SQLite and independently recomputes their numerical results (maximum difference `1.7763568394002505e-15`).
 
-Node.js 22+ runs the engine tests; Python checks the static server.
+## Running-workflow screenshots
 
-```sh
-npm test
-npm run check
-python -m unittest discover -s tests -p "test_*.py"
-```
+These are original captures of the running app. [The capture manifest](docs/screenshots/manifest.json) records exact JPEG hashes, dimensions and the small changes made during review.
 
-Eleven JavaScript tests include 200 random graphs compared with an independent fixed-order exhaustive oracle, the triangle-free four-color example, odd cycles, complete/edgeless graphs, disconnected components, budget-limited bounds, witness checks, deterministic replay, validation, and a case where exact search improves a greedy five-color result to four. One Python test checks HTTP assets and server boundaries. CI covers Linux and Windows.
+![Color usage specimen](docs/screenshots/specimen.jpg)
 
-Browser verification exercised keyboard selection, clique highlighting, budget exhaustion, requested-palette status, edge deletion/undo, trial previews, exports, and reimport. An independent Python search ruled out two and three colors for the default graph and verified its four-color assignment, absence of triangles, clique witness, 11 CSV assignments, and SVG vertices.
+![Shared-token alias impact](docs/screenshots/alias-impact.jpg)
 
-## Scope
+![Immutable review history](docs/screenshots/history.jpg)
 
-This models unweighted vertex coloring on simple undirected graphs. It can illustrate conflicts in register allocation or scheduling, but does not implement register classes, preassigned colors, spills, scheduling durations, or other domain constraints. Exact search can grow exponentially. The interface gives bounded computational evidence, not a guarantee that every graph will be solved within the selected budget.
+[Source and scope](docs/screenshots/source.jpg) · [Below-ratio context](docs/screenshots/declared-failure.jpg) · [Ratio matrix](docs/screenshots/matrix.jpg) · [Stale-save conflict](docs/screenshots/conflict.jpg) · [Scoped manual observations](docs/screenshots/manual-review.jpg) · [Mobile workspace](docs/screenshots/mobile.jpg) · [Mobile dependency trace](docs/screenshots/mobile-trace.jpg) · [Preserved graph solver](docs/screenshots/legacy.jpg)
 
-The saturation-order convention is documented in the primary [NetworkX DSATUR reference](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.coloring.strategy_saturation_largest_first.html). Palette Proof implements its own solver and does not depend on NetworkX.
+## Project context
+
+The rebuild is grounded in Ping Identity's [Staff UX Engineer opening in Vancouver](https://job-boards.greenhouse.io/pingidentity/jobs/8936646002), verified on 29 November 2026 and published on 25 November. It is a **staff-level technical stretch reference**, not an entry-level claim. Shared tokens, React/TypeScript components, accessibility review and testable design-system behavior map directly to the described responsibilities. [Job evidence](docs/job-source.json) records the primary API and page verification.
+
+The original graph-coloring project remains available at **/graph/** with its solver and tests preserved. Its [original documentation](docs/legacy/README.md) and historical images remain available; those images predate the rebuilt dark theme.
+
+[Architecture](docs/ARCHITECTURE.md) · [Data and licences](docs/DATA.md) · [Runbook](docs/RUNBOOK.md) · [Interview guide](docs/INTERVIEW.md) · [Validation scope](docs/VALIDATION.md)
+
+Original project code is MIT licensed. GC token files retain their upstream MIT licence; Bricolage Grotesque and Geist Mono retain their SIL Open Font Licences. The app is an independent study, without government or employer endorsement.

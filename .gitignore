@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .env
 node_modules/
+
+.runtime/
+.ruff_cache/
+web/dist/
+web/node_modules/
