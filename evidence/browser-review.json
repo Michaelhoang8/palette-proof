@@ -82,5 +82,19 @@
     "failure": "Exact label lookup for Token included wrapped select option text and timed out.",
     "fix": "Shared Select now binds aria-labelledby to its visible caption span; accessible name is explicitly the caption. Visual appearance and existing screenshots unchanged.",
     "status": "Fix authored and local command checks rerun; hosted browser success must be verified by the next run."
+  },
+  "hosted_ci_manual_followup": {
+    "failed_run": 46310765048,
+    "failure": "The test filled the first generic manual-note textarea (Information beyond color) after changing Keyboard operation; the app correctly rejected the still-empty required Keyboard note.",
+    "fix": "Scope the note locator to the section headed Keyboard operation. Existing validation and behavior assertions are unchanged.",
+    "completed_before_failure": [
+      "source-token edit",
+      "saved revision",
+      "two-browser conflict",
+      "actual saved report download",
+      "duplicate-key import rejection",
+      "empty manual evidence rejection"
+    ],
+    "status": "Test-only fix; next hosted run establishes full completion."
   }
 }

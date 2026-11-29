@@ -136,9 +136,12 @@ def main():
                 "observed_pass"
             )
             expect(page.get_by_role("alert")).to_contain_text("Manual evidence")
-            page.get_by_label("Observation and conditions", exact=True).first.fill(
-                "CI Chromium: skip link and dialog Escape/focus return tested."
+            keyboard_section = page.locator(".manual-checks > section").filter(
+                has=page.get_by_role("heading", name="Keyboard operation", exact=True)
             )
+            keyboard_section.get_by_label(
+                "Observation and conditions", exact=True
+            ).fill("CI Chromium: skip link and dialog Escape/focus return tested.")
             ready(page)
             page.set_viewport_size({"width": 390, "height": 844})
             assert page.evaluate(

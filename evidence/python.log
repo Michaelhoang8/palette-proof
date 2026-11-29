@@ -14,16 +14,16 @@ test_failed_commit_rolls_back_receipt_and_revision (test_review.PersistenceTests
 test_reopen_integrity_and_immutable_history (test_review.PersistenceTests.test_reopen_integrity_and_immutable_history) ... ok
 test_save_retry_and_key_mismatch (test_review.PersistenceTests.test_save_retry_and_key_mismatch) ... ok
 test_workspace_fence (test_review.PersistenceTests.test_workspace_fence) ... ok
-test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 15:10:58] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "GET /worker.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "GET /core.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "GET /.git/config HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "GET /../run.py HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "HEAD / HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 15:10:58] "GET / HTTP/1.1" 400 -
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 15:14:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 15:14:09] "GET / HTTP/1.1" 400 -
 ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 1.274s
+Ran 17 tests in 1.304s
 
 OK

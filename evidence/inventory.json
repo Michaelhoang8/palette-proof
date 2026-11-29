@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-29T21:11:25.086360+00:00",
+  "recorded_utc": "2026-11-29T21:14:12.013093+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -136,7 +136,7 @@
     {
       "path": "docs/screenshots/manifest.json",
       "bytes": 4808,
-      "sha256": "94cb073c70421fc5dd768c53aa2c1cdf02687a20cf39f4d309f2b7d36e17263d",
+      "sha256": "0a6eedfaade645e97a509debb3ff2a10fafe963a8749c10fe89cf28e0159c9ce",
       "hash_policy": "utf8-lf"
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 4869,
-      "sha256": "0239802fb5f48ff7b909042b0ff77e0e53d5990aa187b21c0e4a3b7faa6b6bc9",
+      "bytes": 5594,
+      "sha256": "b02e259e16ba48d0f5e43ae3a96d7b0d762e38660cf1fbb5f733fb03587c1d62",
       "hash_policy": "utf8-lf"
     },
     {
@@ -220,13 +220,13 @@
     {
       "path": "evidence/checks.json",
       "bytes": 5083,
-      "sha256": "ee27d68ae8302e4e18d46c305a9b1ef7dbb7fb9db16ecce2f33ba6a6e7cc6ef9",
+      "sha256": "c1b53b41c5e6566d6ded8ab07ebbe57280ed21d422c591c8b70d2c8ae8cdf88a",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/delivery-checks.json",
-      "bytes": 320,
-      "sha256": "97e36b9bb7aa2de3a679ba3330f797c0e7a974decd5eacb548ff9c6d9a39e5cf",
+      "bytes": 305,
+      "sha256": "7c3817217c74ceb7de0785eac60f96eea6cabff86c0b4b20b19c73eff3ab9921",
       "hash_policy": "utf8-lf"
     },
     {
@@ -237,26 +237,26 @@
     },
     {
       "path": "evidence/node.log",
-      "bytes": 1116,
-      "sha256": "ae0f4710aab4ff1cf33c828bb90f5fef358ab017a8e39be233528ee2d1a3fb96",
+      "bytes": 1114,
+      "sha256": "9b07f171303c4347958199114ab0f4da318c2ba91163fb235c118c2e63ba47cd",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/python.log",
       "bytes": 2585,
-      "sha256": "cd86a49c35dc5a68653b0411840e510893a7ddbe44eba61b6e4010c067bfd88d",
+      "sha256": "e8ba816f7c6567f610bcd0e57777b59397f3598f8a7078e00d2cdc7803a12590",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/reference.json",
       "bytes": 1196,
-      "sha256": "a0c8a0d1299cac57b2c9fca146a4a90197c1d291bd6f4938c543a38bd0ab6cdf",
+      "sha256": "50fe19d2fbdbe19ef4ce6763bc179b808b59bf111dd8367a6362209dca3fc7d3",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/reference.log",
       "bytes": 1196,
-      "sha256": "a0c8a0d1299cac57b2c9fca146a4a90197c1d291bd6f4938c543a38bd0ab6cdf",
+      "sha256": "50fe19d2fbdbe19ef4ce6763bc179b808b59bf111dd8367a6362209dca3fc7d3",
       "hash_policy": "utf8-lf"
     },
     {
@@ -333,8 +333,8 @@
     },
     {
       "path": "scripts/browser_checks.py",
-      "bytes": 9528,
-      "sha256": "b48db9cacf8bd56079f8bb7293623c84cd2650a61b03fbb8666b1aaebeaa3ccf",
+      "bytes": 9715,
+      "sha256": "cc063199833a55f527150a43d265f72a66b67a114cf0bb6f6fc57cabf35a808f",
       "hash_policy": "utf8-lf"
     },
     {
