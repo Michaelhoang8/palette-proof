@@ -143,9 +143,10 @@ function Select({
   const id = React.useId();
   return (
     <label className="field" htmlFor={id}>
-      <span>{label}</span>
+      <span id={`${id}-label`}>{label}</span>
       <select
         id={id}
+        aria-labelledby={`${id}-label`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}

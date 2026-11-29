@@ -1,15 +1,15 @@
-✔ exact search improves a suboptimal greedy coloring (2.901ms)
-✔ odd cycle proves three colors despite a two-vertex clique bound (0.1748ms)
-✔ triangle-free Mycielski example requires four colors (0.7201ms)
-✔ 200 random graphs match independent fixed-order exhaustive color enumeration (12.1802ms)
-✔ budget exhaustion preserves valid bounds and never claims infeasibility for an unresolved palette (0.2973ms)
-✔ complete and edgeless graphs meet matching bounds without search (1.0099ms)
-✔ disconnected components can reuse colors (0.1481ms)
-✔ all budget-limited results bracket the independently known chromatic number (0.8574ms)
-✔ clique witnesses are pairwise adjacent and traces are bounded (0.7223ms)
-✔ edge orientation has no semantic effect and input is not mutated (1.0739ms)
-✔ strict validation rejects loops, duplicate edges, unknown vertices and invalid limits (0.622ms)
-✔ independent source/alpha/threshold oracle rejects altered or incomplete reports (121.6444ms)
+✔ exact search improves a suboptimal greedy coloring (3.0099ms)
+✔ odd cycle proves three colors despite a two-vertex clique bound (0.1552ms)
+✔ triangle-free Mycielski example requires four colors (0.6392ms)
+✔ 200 random graphs match independent fixed-order exhaustive color enumeration (11.1676ms)
+✔ budget exhaustion preserves valid bounds and never claims infeasibility for an unresolved palette (0.2078ms)
+✔ complete and edgeless graphs meet matching bounds without search (0.9001ms)
+✔ disconnected components can reuse colors (0.1007ms)
+✔ all budget-limited results bracket the independently known chromatic number (0.6833ms)
+✔ clique witnesses are pairwise adjacent and traces are bounded (0.3157ms)
+✔ edge orientation has no semantic effect and input is not mutated (1.0256ms)
+✔ strict validation rejects loops, duplicate edges, unknown vertices and invalid limits (0.5989ms)
+✔ independent source/alpha/threshold oracle rejects altered or incomplete reports (122.7309ms)
 ℹ tests 12
 ℹ suites 0
 ℹ pass 12
@@ -17,4 +17,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 210.477
+ℹ duration_ms 204.2203

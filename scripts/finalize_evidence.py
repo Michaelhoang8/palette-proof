@@ -49,7 +49,7 @@ def main():
         "recorded_utc": datetime.now(timezone.utc).isoformat(),
         "method": "Original parent-agent CUA JPEG captures of the running local application. No image editing or mocked screenshots.",
         "browser_review": "../../evidence/browser-review.json",
-        "capture_scope": "The earlier source/specimen/failure/alias/history/conflict views precede the final nonvisual object-canvas compatibility and latest-comparison-response fences. Matrix captures include the nowrap refinement; final manual/mobile/legacy captures use the final bundle. Numerical engine behavior and source tokens are unchanged.",
+        "capture_scope": "The earlier source/specimen/failure/alias/history/conflict views precede the final nonvisual object-canvas compatibility and latest-comparison-response fences. Matrix captures include the nowrap refinement; final manual/mobile/legacy captures use the final bundle. All captures precede the later accessible-name-only explicit Select caption binding found by hosted CI. Numerical engine behavior and source tokens are unchanged.",
         "presentation_sha256_lf": {
             n: hashlib.sha256(
                 (ROOT / n).read_bytes().replace(b"\r\n", b"\n")

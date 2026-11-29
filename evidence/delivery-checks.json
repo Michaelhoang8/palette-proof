@@ -1,9 +1,10 @@
 {
-  "checked_utc": "2026-11-29T21:01:46.950549+00:00",
+  "checked_utc": "2026-11-29T21:11:24.890060+00:00",
   "passed": true,
   "markdown_files": 8,
   "executed_source_files": 32,
   "original_screenshots": 11,
   "source_font_files": 8,
-  "errors": []
+  "errors": [],
+  "followup": "Rechecked all source hashes and documentation links after the hosted-CI accessible Select caption fix."
 }

@@ -1,10 +1,10 @@
 {
-  "recorded_utc": "2026-11-29T21:05:50.717095+00:00",
+  "recorded_utc": "2026-11-29T21:11:24.981242+00:00",
   "method": "Original parent-agent CUA JPEG captures of the running local application. No image editing or mocked screenshots.",
   "browser_review": "../../evidence/browser-review.json",
-  "capture_scope": "The earlier source/specimen/failure/alias/history/conflict views precede the final nonvisual object-canvas compatibility and latest-comparison-response fences. Matrix captures include the nowrap refinement; final manual/mobile/legacy captures use the final bundle. Numerical engine behavior and source tokens are unchanged.",
+  "capture_scope": "The earlier source/specimen/failure/alias/history/conflict views precede the final nonvisual object-canvas compatibility and latest-comparison-response fences. Matrix captures include the nowrap refinement; final manual/mobile/legacy captures use the final bundle. All captures precede the later accessible-name-only explicit Select caption binding found by hosted CI. Numerical engine behavior and source tokens are unchanged.",
   "presentation_sha256_lf": {
-    "web/src/main.tsx": "b954873347e43ca1460653ac37b1c5552a666f951abaf51e2d6d637e4eed2827",
+    "web/src/main.tsx": "f20bb31e8bf12b4a5a1a4f2032850a3e35ef7feca2ee11732519fcb2bd0800f5",
     "web/src/style.css": "b16225cf142f104d3183edccce2c690c3fbb0db56d5066c74d0156c84747314b",
     "web/index.html": "59471d5e39d622d7107e458a65eb26694029e3310369f1b5be2ddd61b910f2ed",
     "proof/server.py": "3e69c4b611e68fe446f6d995a8d014efd26ee15a11e6cd8df925603fe622c91a",

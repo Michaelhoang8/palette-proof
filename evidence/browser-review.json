@@ -71,5 +71,16 @@
   "download_verification": "evidence/browser-export-verification.json",
   "accessibility_limit": "Observed control behavior and recorded manual notes are bounded evidence, not whole-application WCAG or assistive-technology conformance.",
   "local_recording": false,
-  "hosted_browser_ci": "Authored separately; this CUA record does not claim a completed hosted run."
+  "hosted_browser_ci": "Authored separately; this CUA record does not claim a completed hosted run.",
+  "hosted_ci_followup": {
+    "failed_run": 46310229497,
+    "completed_before_failure": [
+      "keyboard skip link",
+      "native dialog Escape/focus return",
+      "axe app-chrome scan with zero violations"
+    ],
+    "failure": "Exact label lookup for Token included wrapped select option text and timed out.",
+    "fix": "Shared Select now binds aria-labelledby to its visible caption span; accessible name is explicitly the caption. Visual appearance and existing screenshots unchanged.",
+    "status": "Fix authored and local command checks rerun; hosted browser success must be verified by the next run."
+  }
 }

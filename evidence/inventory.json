@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-29T21:05:50.841522+00:00",
+  "recorded_utc": "2026-11-29T21:11:25.086360+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -135,8 +135,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 4704,
-      "sha256": "1a3b449f9c17b1818f4d8c904e17473135424bfb5c0cff61dfcba64d9bb22816",
+      "bytes": 4808,
+      "sha256": "94cb073c70421fc5dd768c53aa2c1cdf02687a20cf39f4d309f2b7d36e17263d",
       "hash_policy": "utf8-lf"
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 4250,
-      "sha256": "aea2126601577d438faac94036af8e466d8e2f4079533d716aab8a59b738863f",
+      "bytes": 4869,
+      "sha256": "0239802fb5f48ff7b909042b0ff77e0e53d5990aa187b21c0e4a3b7faa6b6bc9",
       "hash_policy": "utf8-lf"
     },
     {
@@ -214,19 +214,19 @@
     {
       "path": "evidence/build.log",
       "bytes": 441,
-      "sha256": "804a763c2f71c60ebb93eef22eafe97c8d5d24beec7350085076a89b13fbb835",
+      "sha256": "e15392fe475b34e00e53c2c123af3a5c95bf1bb6bbe4a191724163827be5c5a0",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/checks.json",
       "bytes": 5083,
-      "sha256": "e9d95615b363c82e935afc3e8f4f9802883a0ce6efc2d09e7259b30e57883588",
+      "sha256": "ee27d68ae8302e4e18d46c305a9b1ef7dbb7fb9db16ecce2f33ba6a6e7cc6ef9",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/delivery-checks.json",
-      "bytes": 200,
-      "sha256": "7d54e391fb5153fdbc0ed05c5e353423ecd4d8f355670e74f0072b3017ecde69",
+      "bytes": 320,
+      "sha256": "97e36b9bb7aa2de3a679ba3330f797c0e7a974decd5eacb548ff9c6d9a39e5cf",
       "hash_policy": "utf8-lf"
     },
     {
@@ -237,26 +237,26 @@
     },
     {
       "path": "evidence/node.log",
-      "bytes": 1113,
-      "sha256": "fa5e8c258edb17fe526196faa1b46403a8e788fbb57440024cfd6f298495f566",
+      "bytes": 1116,
+      "sha256": "ae0f4710aab4ff1cf33c828bb90f5fef358ab017a8e39be233528ee2d1a3fb96",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/python.log",
       "bytes": 2585,
-      "sha256": "17ebea366b695a3f0d6786c6ac3376c0e860e5d661541ec1b8cf935ca824efdb",
+      "sha256": "cd86a49c35dc5a68653b0411840e510893a7ddbe44eba61b6e4010c067bfd88d",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/reference.json",
       "bytes": 1196,
-      "sha256": "8d5c42551ae9c4b0056d3bf3b97c4559244b95fd4bfb73b0266003d586b3a7f5",
+      "sha256": "a0c8a0d1299cac57b2c9fca146a4a90197c1d291bd6f4938c543a38bd0ab6cdf",
       "hash_policy": "utf8-lf"
     },
     {
       "path": "evidence/reference.log",
       "bytes": 1196,
-      "sha256": "8d5c42551ae9c4b0056d3bf3b97c4559244b95fd4bfb73b0266003d586b3a7f5",
+      "sha256": "a0c8a0d1299cac57b2c9fca146a4a90197c1d291bd6f4938c543a38bd0ab6cdf",
       "hash_policy": "utf8-lf"
     },
     {
@@ -345,8 +345,8 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 5054,
-      "sha256": "c753775de6ab7e85f43a4c1170976c003009670082be47a68972f2e16d2d9941",
+      "bytes": 5158,
+      "sha256": "8e40392d0f16f6e6d5e2e8879b99b55f7847f16d932600d03ba017b47a0be2bf",
       "hash_policy": "utf8-lf"
     },
     {
@@ -495,8 +495,8 @@
     },
     {
       "path": "web/src/main.tsx",
-      "bytes": 41309,
-      "sha256": "b954873347e43ca1460653ac37b1c5552a666f951abaf51e2d6d637e4eed2827",
+      "bytes": 41368,
+      "sha256": "f20bb31e8bf12b4a5a1a4f2032850a3e35ef7feca2ee11732519fcb2bd0800f5",
       "hash_policy": "utf8-lf"
     },
     {
