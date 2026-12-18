@@ -62,12 +62,6 @@
       "hash_policy": "utf8-lf"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 3341,
-      "sha256": "dd8866fa4c640b10bf84fd1d4714ec17337206524057a16d92676f4a72243348",
-      "hash_policy": "utf8-lf"
-    },
-    {
       "path": "docs/RUNBOOK.md",
       "bytes": 3584,
       "sha256": "a5cde0b4ec3f06bc6cf9432866a73016e77eb7c36cce51a9e1f224f88240e487",
@@ -89,12 +83,6 @@
       "path": "docs/example.json",
       "bytes": 893,
       "sha256": "0d85944344a6c16da68218736aa710d5aee23abed5e4334b6543ca2a158b92ce",
-      "hash_policy": "utf8-lf"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1619,
-      "sha256": "0e358bc2f756f05b358cacf75a1421579bc895f4ce592d8a5f7c49034e0aa0bb",
       "hash_policy": "utf8-lf"
     },
     {

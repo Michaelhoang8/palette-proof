@@ -60,10 +60,8 @@ These are original captures of the running app. [The capture manifest](docs/scre
 
 ## Project context
 
-The rebuild is grounded in Ping Identity's [Staff UX Engineer opening in Vancouver](https://job-boards.greenhouse.io/pingidentity/jobs/8936646002), verified on 29 November 2026 and published on 25 November. It is a **staff-level technical stretch reference**, not an entry-level claim. Shared tokens, React/TypeScript components, accessibility review and testable design-system behavior map directly to the described responsibilities. [Job evidence](docs/job-source.json) records the primary API and page verification.
-
 The original graph-coloring project remains available at **/graph/** with its solver and tests preserved. Its [original documentation](docs/legacy/README.md) and historical images remain available; those images predate the rebuilt dark theme.
 
-[Architecture](docs/ARCHITECTURE.md) · [Data and licences](docs/DATA.md) · [Runbook](docs/RUNBOOK.md) · [Interview guide](docs/INTERVIEW.md) · [Validation scope](docs/VALIDATION.md)
+[Architecture](docs/ARCHITECTURE.md) · [Data and licences](docs/DATA.md) · [Runbook](docs/RUNBOOK.md) · [Validation scope](docs/VALIDATION.md)
 
-Original project code is MIT licensed. GC token files retain their upstream MIT licence; Bricolage Grotesque and Geist Mono retain their SIL Open Font Licences. The app is an independent study, without government or employer endorsement.
+Original project code is MIT licensed. GC token files retain their upstream MIT licence; Bricolage Grotesque and Geist Mono retain their SIL Open Font Licences.
