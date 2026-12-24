@@ -1,4 +1,4 @@
-"""CI browser checks. Local interactive QA uses the parent agent's CUA browser."""
+"""CI browser checks. Interactive review is recorded separately in evidence/browser-review.json."""
 
 import json
 import os

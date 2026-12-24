@@ -1,11 +1,15 @@
 {
-  "executed_utc": "2026-11-29T21:14:11.702175+00:00",
+  "executed_utc": "2026-12-24T19:53:58.311605+00:00",
   "passed": true,
   "source_sha256": {
     ".github/workflows/test.yml": "a8885a9fca9f5a0130b6f6de006359f778f8ebab148f8de04c0c1d01feb1329c",
     "app.js": "5fffecad74740806776962a5410bf751a2f8434fa9a753a9eec6006964943d38",
     "core.js": "7dbdddc2b9cc625bb2757fb518488ab74fa31f7dc9a28ab116e5be842033332f",
     "index.html": "badeadf75d04e97ed6ed48b0ff128de551f13d36d2ece051dd2219b27574671b",
+    "letters/build.mjs": "63fdb5b6768200571b8a7b7706f3b585b3c3d5ad7b41ded6bf6aadec25e4000d",
+    "letters/check.js": "50d6ee9e18f13e4471f6581e047ccae3073af05d7892ea3118a2c44e36ee7c1b",
+    "letters/menus.js": "4738c971fd3e6851b652960ee9741985d24052733f2c39130adb455a4f7d6bc5",
+    "letters/page/page.js": "ad0bbcd6529fee2d72c38b27ee082734368c450c9e5fd6df10ca1fe365251321",
     "proof/__init__.py": "e83b0b6d73504fa35e144ce339e7f66d58cb096b9c67087cc59c72c5cac70be5",
     "proof/analysis.py": "bbfd0d25e759001ccaf4189f38f8a128a46f3868a79aed83d5cd95e89829d5ab",
     "proof/contract.py": "d06fe20781fdffbd7fa24a7f0a50966889e4632b15e78d6e061e5febebf5ac6b",
@@ -14,14 +18,15 @@
     "proof/store.py": "4b8b2d16548b3059a2b0115c6a1954da825f8b39ad18e5a3affebe1f29faa88f",
     "run.py": "5d929905baf331a2d12e5c9b3319c67304c898576dee13b8894cf56547fcafbb",
     "scripts/analysis_batch.py": "d3885393ea9627e136d8cb94b57038f74d3a939cde063cb3af952102a2f06e01",
-    "scripts/browser_checks.py": "cc063199833a55f527150a43d265f72a66b67a114cf0bb6f6fc57cabf35a808f",
+    "scripts/browser_checks.py": "b718fe70e3385fe1938b9571c268f2a51890e5a65f7dd698c00b430d0a71ec0b",
     "scripts/check_sources.py": "c7574f4bca77076ca81d49f019aa2b111e1023c66a09e5568e39a5eca3fb9dfc",
-    "scripts/finalize_evidence.py": "8e40392d0f16f6e6d5e2e8879b99b55f7847f16d932600d03ba017b47a0be2bf",
+    "scripts/finalize_evidence.py": "30fa36c2e060b8e009bec30a2296e81b5775a31ba208e5fa88dd69e5d68dae63",
     "scripts/reference.mjs": "577183009dd5568168fcbe19e5d31f5d860c4d7098fa7a90f59248f4600adb00",
-    "scripts/validate.py": "ce2c7d9cf9b21c336640a75f90e6e01c8b6f6c3320166fa8eae661d0ec193a1a",
+    "scripts/validate.py": "93065266cc7124f0c9e5a22bdf8868af87546614b6a80f440f6eef771249b819",
     "scripts/verify_browser_exports.py": "1f7a3b0e244e70fd06d0fdec5cee798e37512b26a775300644e728f3ae81cbb4",
     "style.css": "4fd65c437741593986013b2d1f56a647bd4a4b9574fd24b089cf7c75b3c7f85b",
     "tests/core.test.js": "8e76979a608d0394c7d32641a4268f6befba3c96ac135e51d51c8877f00b7c2e",
+    "tests/letters.test.js": "2dd153d833bd88d79d15a2e7314ff62bd025d44e046ee87c9bd7ede34969c8e5",
     "tests/reference.test.mjs": "57f6ea6379de25cf7f2f58542bd92c46d73197cdb162a11d674fe2f9e99cc56d",
     "tests/test_browser_export.py": "6c18fe2bd4d77d0ca222c9cfcc0b01e1f5cba60dab3a6a6444fee2d6987a2d9e",
     "tests/test_review.py": "09300c576cf5acf191f3703e481b34dbd6281e9ff34eb447c574f19e702b15c3",
@@ -39,7 +44,7 @@
   "checks": [
     {
       "command": [
-        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "/usr/local/bin/python3",
         "scripts/check_sources.py"
       ],
       "exit_code": 0,
@@ -48,7 +53,7 @@
     },
     {
       "command": [
-        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "/usr/local/bin/python3",
         "-m",
         "unittest",
         "discover",
@@ -60,7 +65,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/python.log",
-      "log_sha256": "e8ba816f7c6567f610bcd0e57777b59397f3598f8a7078e00d2cdc7803a12590"
+      "log_sha256": "223661a49cb8b2aba8ff55e207f3ff4b49ca6ce052c1d48d9d3d690aca15cdb0"
     },
     {
       "command": [
@@ -69,17 +74,17 @@
       ],
       "exit_code": 0,
       "log": "evidence/node.log",
-      "log_sha256": "9b07f171303c4347958199114ab0f4da318c2ba91163fb235c118c2e63ba47cd"
+      "log_sha256": "0ca638c96b7f9209636e141699f93c2345ce4d01584b1abff2e176b957d4c8d8"
     },
     {
       "command": [
-        "C:\\Program Files\\nodejs\\npm.cmd",
+        "/opt/node22/bin/npm",
         "run",
         "check"
       ],
       "exit_code": 0,
       "log": "evidence/syntax.log",
-      "log_sha256": "9c0e97bba03aa743e6e49bbdc87e84deb92454a755a688afeeca77944f48482f"
+      "log_sha256": "27dc452c576904640dda73457c6bf88f6d84e0c8c0b82f2f7422a9e4b24aef20"
     },
     {
       "command": [
@@ -88,11 +93,11 @@
       ],
       "exit_code": 0,
       "log": "evidence/reference.log",
-      "log_sha256": "50fe19d2fbdbe19ef4ce6763bc179b808b59bf111dd8367a6362209dca3fc7d3"
+      "log_sha256": "6053c43a9b35dc91c9dd8088f90a036efc8e2460c33e380d0ad2deff12171eab"
     },
     {
       "command": [
-        "C:\\Program Files\\nodejs\\npm.cmd",
+        "/opt/node22/bin/npm",
         "--prefix",
         "web",
         "run",
@@ -100,8 +105,8 @@
       ],
       "exit_code": 0,
       "log": "evidence/build.log",
-      "log_sha256": "e15392fe475b34e00e53c2c123af3a5c95bf1bb6bbe4a191724163827be5c5a0"
+      "log_sha256": "31a03fa6cff301a5de03130315985111cb0d6fcd6dd4c9ad0e803a1b07c9d74a"
     }
   ],
-  "browser_scope": "Browser CI script is authored separately. Local interactive CUA and screenshots are performed by root agent; these command checks do not claim browser coverage."
+  "browser_scope": "Browser checks run separately in scripts/browser_checks.py and are not covered here."
 }

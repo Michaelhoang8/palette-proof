@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost in the post: mistakes in 56 translations</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='6' width='32' height='20' fill='%23fff'/%3E%3Cpath d='M0 6h6L0 12zM12 6h7l-6 0zM0 26h8l-8-7zM20 6h12v0zM26 26h6v-6zM10 26h8l0 0z' fill='%23d3222a'/%3E%3Cpath d='M1 7l15 11L31 7' fill='none' stroke='%23233f94' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vollkorn;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:400 900}
+:root{--paper:#e3eef6;--blue:#233f94;--red:#d3222a;--ink:#14203f;--soft:#4c5c7d;--line:#a9bfd4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:440 19px/1.45 Vollkorn,Georgia,serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.edge{height:22px;background:repeating-linear-gradient(115deg,var(--red) 0 34px,#fff 34px 58px,var(--blue) 58px 92px,#fff 92px 116px)}
+.in{max-width:1340px;margin:0 auto;padding:0 clamp(18px,3.6vw,56px)}
+header{padding:54px 0 38px}
+h1{font-weight:720;font-size:clamp(50px,8vw,124px);line-height:.86;letter-spacing:-.035em;margin:0;color:var(--blue)}
+header p{font-size:23px;line-height:1.4;margin:24px 0 0;max-width:49ch}
+h2{font-weight:700;font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.02em;margin:0;color:var(--blue)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin:0 0 70px;padding:0}
+.stamp{--c:#233f94;position:relative;border:0;padding:9px;aspect-ratio:5/6;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle 4px at 50% 50%,#0000 98%,#000) -7px -7px/14px 14px;mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle 4px at 50% 50%,#0000 98%,#000) -7px -7px/14px 14px;transition:transform .16s}
+.stamp:hover{transform:rotate(-2deg) scale(1.04)}
+.stamp[aria-pressed=true]{transform:rotate(-3deg) scale(1.1);z-index:2}
+.stamp span{display:grid;grid-template-rows:auto 1fr;height:100%;text-align:left;line-height:1.1}
+.stamp b{font-weight:700;font-size:18px;overflow-wrap:anywhere;color:var(--c);padding:3px 3px 8px;min-height:50px;display:flex;align-items:end}
+.stamp i{font-style:normal;font-size:17px;font-weight:700;display:flex;align-items:end;padding:6px 8px;color:#fff;background:linear-gradient(to top,var(--c) max(var(--p),30px),color-mix(in srgb,var(--c) 20%,#fff) max(var(--p),30px))}
+.mark{position:absolute;right:3px;bottom:3px;width:54px;height:54px;border-radius:50%;background:#fff;border:3px double var(--red);outline:2px solid #fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:25px;font-variant-numeric:lining-nums;transform:rotate(-14deg)}
+#letter{background:#fff;box-shadow:0 2px 0 var(--line),0 14px 34px #23407a26;margin-bottom:80px}
+#letter .body{padding:40px clamp(18px,4vw,60px) 48px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:10px}
+.top p{margin:8px 0 0;color:var(--soft)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:4px 2px;margin-left:22px;font-weight:600}.tabs button[aria-pressed=true]{border-color:var(--red)}
+.fault{display:grid;grid-template-columns:1fr 1fr;gap:4px 44px;border-top:2px solid var(--line);padding:20px 0 18px}
+.fault h3{grid-column:1/-1;margin:0;font-size:20px;font-weight:700;line-height:1.3}.fault h3 em{font-style:normal;font-weight:440;color:var(--soft)}
+.fault[data-l="1"] h3 b{color:var(--red)}
+.fault p{margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}.fault p:last-child{font-size:21px}
+mark{background:#ffe0dd;color:var(--red);font-weight:650;border-radius:3px;padding:0 3px}
+.all .fault{padding:9px 0}.all .fault p:last-child{font-size:19px}.all .fault p{margin:0}
+.kinds{display:grid;grid-template-columns:1fr 1.2fr;gap:30px 70px;margin-bottom:80px;align-items:start}
+.kinds p{margin:16px 0 0;max-width:52ch}
+table{border-collapse:collapse;width:100%}td{border-top:2px solid var(--line);padding:9px 0;vertical-align:top}td:first-child{font-weight:700;font-size:25px;font-variant-numeric:lining-nums;color:var(--red);width:58px;line-height:1.15}td em{font-style:normal;color:var(--soft)}
+#own{border:3px dashed var(--blue);padding:34px clamp(18px,4vw,50px);margin-bottom:70px}
+#own p{max-width:64ch;margin:12px 0 18px}
+.files{display:flex;flex-wrap:wrap;gap:14px}.files label,.files button{background:var(--blue);color:#fff;border:0;padding:10px 20px;font-weight:600}.files button{background:var(--red)}.files label:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.files input{position:absolute;opacity:0;width:1px}
+#ownsay{margin:18px 0 0;min-height:1.5em}
+.fine{color:var(--soft);font-size:16.5px;max-width:104ch;margin:0 0 60px}
+@media(max-width:760px){.fault,.kinds{grid-template-columns:1fr}#wall{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.stamp b{font-size:15px}.mark{width:42px;height:42px;font-size:19px}.tabs button{margin:0 18px 0 0}}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}
+</style>
+</head>
+<body>
+<div class="edge"></div>
+<main class="in">
+<header><h1>Lost in<br>the post</h1><p id="lead">Opening the letters…</p></header>
+<section id="wall" aria-label="Languages"></section>
+<section id="letter" aria-live="polite" hidden><div class="edge"></div><div class="body"><div class="top"><div><h2 id="who"></h2><p id="how"></p></div><div class="tabs"><button data-t="faults" aria-pressed="true">Mistakes</button><button data-t="all" aria-pressed="false">Every phrase</button></div></div><div id="list"></div></div></section>
+<section class="kinds"><div><h2>You don't have to speak the language to catch these</h2><p>A translator works from a spreadsheet and can't see the screen. So a blank gets renamed, a link loses its closing tag, or two chart types end up with the same name. The person who approves it usually can't read it.</p><p>These checks compare the shape of the two phrases, not their meaning. They can't tell a good translation from a bad one.</p></div><table id="kinds"></table></section>
+<section id="own"><h2>Check your own files</h2><p>Choose the original and the translation as JSON, or one gettext .po file, which holds both. Nothing leaves your computer.</p><div class="files"><label>Original<input type="file" id="f1" accept=".json,.po"></label><label>Translation<input type="file" id="f2" accept=".json,.po"></label><button id="save">Save this report as a spreadsheet</button></div><p id="ownsay" role="status"></p></section>
+<p class="fine">Phrases: the public translation files of Excalidraw, an open-source drawing app (MIT licence), as they stood on 22 December 2026. This project isn't connected to it. The app fills any missing phrase with English, so unfinished languages still work.</p>
+</main>
+<script type="module">
+const NAMES=@@NAMES@@;
+const PACKED="@@DATA@@";
+@@CODE@@
+</script>
+</body>
+</html>

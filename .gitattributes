@@ -7,3 +7,6 @@ sources/gcds/* -text
 web/public/fonts/* -text
 web/public/fonts/*-OFL.txt -whitespace
 evidence/browser-revision-*.json -text
+letters/page/text* -text -whitespace
+letters/phrases/** -text -whitespace
+*.webp -text

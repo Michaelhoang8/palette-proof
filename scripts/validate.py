@@ -22,7 +22,7 @@ def main():
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     paths = [
         p
-        for folder in ["proof", "scripts", "tests", "web/src"]
+        for folder in ["proof", "scripts", "tests", "web/src", "letters"]
         for p in (ROOT / folder).rglob("*")
         if p.is_file() and p.suffix in (".py", ".js", ".mjs", ".tsx", ".ts", ".css")
     ]
@@ -87,7 +87,7 @@ def main():
         "source_sha256": hashes,
         "source_hash_policy": "UTF-8 text normalized to LF",
         "checks": results,
-        "browser_scope": "Browser CI script is authored separately. Local interactive CUA and screenshots are performed by root agent; these command checks do not claim browser coverage.",
+        "browser_scope": "Browser checks run separately in scripts/browser_checks.py and are not covered here.",
     }
     (out / "checks.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"

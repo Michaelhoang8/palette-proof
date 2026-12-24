@@ -29,7 +29,7 @@ python -m playwright install chromium
 python scripts/browser_checks.py
 ```
 
-The script owns its temporary database, loopback port and server process. It writes browser results/downloads/failure diagnostics under `.runtime/browser/`. Linux CI installs required Chromium system dependencies and uses Ubuntu 24.04. Local interactive captures use the actual CUA browser; authored CI is not presented as a completed local run.
+The script owns its temporary database, loopback port and server process. It writes browser results/downloads/failure diagnostics under `.runtime/browser/`. Linux CI installs required Chromium system dependencies and uses Ubuntu 24.04. Local interactive captures use a real browser; authored CI is not presented as a completed local run.
 
 ## Review and recover
 

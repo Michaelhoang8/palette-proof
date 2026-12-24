@@ -1,3 +1,7 @@
+
+> palette-proof-workbench@2.0.0 build
+> tsc --noEmit && vite build
+
 vite v8.4.0 building client environment for production...
 transforming...
 ✓ 15 modules transformed.
@@ -7,6 +11,4 @@ dist/index.html                   0.45 kB │ gzip:  0.29 kB
 dist/assets/index-Bs3SF9Cr.css   14.19 kB │ gzip:  3.83 kB
 dist/assets/index-Y55a089x.js   240.90 kB │ gzip: 75.38 kB
 
-✓ built in 127ms
-npm notice run palette-proof-workbench@2.0.0 build
-npm notice run tsc --noEmit && vite build
+✓ built in 175ms

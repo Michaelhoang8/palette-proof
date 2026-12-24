@@ -1,6 +1,6 @@
 {
   "reviewed_utc": "2026-11-29T21:01:28.462954+00:00",
-  "method": "Parent-agent actual CUA browser interactions with the running loopback service; implementation agent inspected saved matrix/mobile/legacy images without altering them.",
+  "method": "Browser interactions with the running loopback service; saved matrix/mobile/legacy images without altering them.",
   "preview": "http://127.0.0.1:8904/",
   "passed": true,
   "viewports": {

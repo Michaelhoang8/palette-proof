@@ -1,0 +1,226 @@
+{
+ "ar-SA": [
+  "العربية",
+  "Arabic"
+ ],
+ "az-AZ": [
+  "azərbaycan",
+  "Azerbaijani"
+ ],
+ "bg-BG": [
+  "български",
+  "Bulgarian"
+ ],
+ "bn-BD": [
+  "বাংলা (বাংলাদেশ)",
+  "Bangla (Bangladesh)"
+ ],
+ "bn-IN": [
+  "বাংলা (ভারত)",
+  "Bangla (India)"
+ ],
+ "ca-ES": [
+  "català",
+  "Catalan"
+ ],
+ "cs-CZ": [
+  "čeština",
+  "Czech"
+ ],
+ "da-DK": [
+  "dansk",
+  "Danish"
+ ],
+ "de-CH": [
+  "Deutsch (Schweiz)",
+  "German (Switzerland)"
+ ],
+ "de-DE": [
+  "Deutsch (Deutschland)",
+  "German (Germany)"
+ ],
+ "el-GR": [
+  "Ελληνικά",
+  "Greek"
+ ],
+ "es-ES": [
+  "español",
+  "Spanish"
+ ],
+ "eu-ES": [
+  "euskara",
+  "Basque"
+ ],
+ "fa-IR": [
+  "فارسی",
+  "Persian"
+ ],
+ "fi-FI": [
+  "suomi",
+  "Finnish"
+ ],
+ "fr-FR": [
+  "français",
+  "French"
+ ],
+ "gl-ES": [
+  "galego",
+  "Galician"
+ ],
+ "he-IL": [
+  "עברית",
+  "Hebrew"
+ ],
+ "hi-IN": [
+  "हिन्दी",
+  "Hindi"
+ ],
+ "hu-HU": [
+  "magyar",
+  "Hungarian"
+ ],
+ "id-ID": [
+  "Indonesia",
+  "Indonesian"
+ ],
+ "it-IT": [
+  "italiano",
+  "Italian"
+ ],
+ "ja-JP": [
+  "日本語",
+  "Japanese"
+ ],
+ "kaa": [
+  "Kara-Kalpak",
+  "Kara-Kalpak"
+ ],
+ "kab-KAB": [
+  "Taqbaylit",
+  "Kabyle"
+ ],
+ "kk-KZ": [
+  "қазақ тілі",
+  "Kazakh"
+ ],
+ "km-KH": [
+  "ខ្មែរ",
+  "Khmer"
+ ],
+ "ko-KR": [
+  "한국어",
+  "Korean"
+ ],
+ "ku-TR": [
+  "kurdî (kurmancî)",
+  "Kurdish"
+ ],
+ "lt-LT": [
+  "lietuvių",
+  "Lithuanian"
+ ],
+ "lv-LV": [
+  "latviešu",
+  "Latvian"
+ ],
+ "mr-IN": [
+  "मराठी",
+  "Marathi"
+ ],
+ "my-MM": [
+  "မြန်မာ",
+  "Burmese"
+ ],
+ "nb-NO": [
+  "norsk bokmål",
+  "Norwegian Bokmål"
+ ],
+ "nl-NL": [
+  "Nederlands",
+  "Dutch"
+ ],
+ "nn-NO": [
+  "norsk nynorsk",
+  "Norwegian Nynorsk"
+ ],
+ "oc-FR": [
+  "occitan",
+  "Occitan"
+ ],
+ "pa-IN": [
+  "ਪੰਜਾਬੀ",
+  "Punjabi"
+ ],
+ "pl-PL": [
+  "polski",
+  "Polish"
+ ],
+ "pt-BR": [
+  "português (Brasil)",
+  "Portuguese (Brazil)"
+ ],
+ "pt-PT": [
+  "português (Portugal)",
+  "Portuguese (Portugal)"
+ ],
+ "ro-RO": [
+  "română",
+  "Romanian"
+ ],
+ "ru-RU": [
+  "русский",
+  "Russian"
+ ],
+ "si-LK": [
+  "සිංහල",
+  "Sinhala"
+ ],
+ "sk-SK": [
+  "slovenčina",
+  "Slovak"
+ ],
+ "sl-SI": [
+  "slovenščina",
+  "Slovenian"
+ ],
+ "sv-SE": [
+  "svenska",
+  "Swedish"
+ ],
+ "ta-IN": [
+  "தமிழ்",
+  "Tamil"
+ ],
+ "th-TH": [
+  "ไทย",
+  "Thai"
+ ],
+ "tr-TR": [
+  "Türkçe",
+  "Turkish"
+ ],
+ "uk-UA": [
+  "українська",
+  "Ukrainian"
+ ],
+ "uz-UZ": [
+  "o‘zbek",
+  "Uzbek"
+ ],
+ "vi-VN": [
+  "Tiếng Việt",
+  "Vietnamese"
+ ],
+ "zh-CN": [
+  "中文（中国）",
+  "Chinese (China)"
+ ],
+ "zh-HK": [
+  "中文（中国香港特别行政区）",
+  "Chinese (Hong Kong SAR China)"
+ ],
+ "zh-TW": [
+  "中文（台湾）",
+  "Chinese (Taiwan)"
+ ]
+}

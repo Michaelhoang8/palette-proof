@@ -1,0 +1,640 @@
+{
+ "ar-SA": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "errorSplash.clearCanvasMessage",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishSuccessDialog.content",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "labels.sendBackward",
+    "level": 2,
+    "kind": "Two choices, one name",
+    "about": "“Send to back” and “Send backward” have the same name, so the menu shows it twice"
+   },
+   {
+    "key": "labels.arrowhead_crowfoot_many",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   },
+   {
+    "key": "labels.arrowhead_crowfoot_one",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   },
+   {
+    "key": "labels.arrowhead_crowfoot_one_or_many",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   },
+   {
+    "key": "errorSplash.clearCanvasMessage",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "az-AZ": {
+  "done": 182,
+  "total": 694,
+  "faults": [
+   {
+    "key": "labels.sendBackward",
+    "level": 2,
+    "kind": "Two choices, one name",
+    "about": "“Send to back” and “Send backward” have the same name, so the menu shows it twice"
+   }
+  ]
+ },
+ "bg-BG": {
+  "done": 375,
+  "total": 694,
+  "faults": []
+ },
+ "bn-BD": {
+  "done": 228,
+  "total": 694,
+  "faults": [
+   {
+    "key": "alerts.invalidEncryptionKey",
+    "level": 2,
+    "kind": "Missing number",
+    "about": "22 is not in the translation"
+   },
+   {
+    "key": "roomDialog.desc_shareLink",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "bn-IN": {
+  "done": 228,
+  "total": 694,
+  "faults": [
+   {
+    "key": "alerts.invalidEncryptionKey",
+    "level": 2,
+    "kind": "Missing number",
+    "about": "22 is not in the translation"
+   },
+   {
+    "key": "roomDialog.desc_shareLink",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "ca-ES": {
+  "done": 485,
+  "total": 694,
+  "faults": []
+ },
+ "cs-CZ": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "da-DK": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "de-CH": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "labels.madeWithExcalidraw",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   }
+  ]
+ },
+ "de-DE": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "labels.madeWithExcalidraw",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   }
+  ]
+ },
+ "el-GR": {
+  "done": 460,
+  "total": 694,
+  "faults": [
+   {
+    "key": "buttons.zenMode",
+    "level": 3,
+    "kind": "Look-alike letter",
+    "about": "“Zεν” mixes Latin and Greek letters, so searching for the word fails"
+   },
+   {
+    "key": "stats.total",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "es-ES": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "chat.errors.promptTooLong",
+    "level": 1,
+    "kind": "Wrong blank",
+    "about": "{{mix}} should be {{max}}, so the reader sees the code itself"
+   },
+   {
+    "key": "chat.rateLimit.messageLimitInputPlaceholder",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "eu-ES": {
+  "done": 588,
+  "total": 694,
+  "faults": []
+ },
+ "fa-IR": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "publishDialog.noteDescription",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishSuccessDialog.content",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "labels.bringToFront",
+    "level": 2,
+    "kind": "Two choices, one name",
+    "about": "“Bring forward” and “Bring to front” have the same name, so the menu shows it twice"
+   }
+  ]
+ },
+ "fi-FI": {
+  "done": 357,
+  "total": 694,
+  "faults": []
+ },
+ "fr-FR": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "colorPicker.color",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "gl-ES": {
+  "done": 360,
+  "total": 694,
+  "faults": []
+ },
+ "he-IL": {
+  "done": 607,
+  "total": 694,
+  "faults": [
+   {
+    "key": "errorSplash.clearCanvasMessage",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishSuccessDialog.content",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "errorSplash.clearCanvasMessage",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "hi-IN": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "errorSplash.headingMain",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   }
+  ]
+ },
+ "hu-HU": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "id-ID": {
+  "done": 608,
+  "total": 694,
+  "faults": [
+   {
+    "key": "labels.cardinality",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "it-IT": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "ja-JP": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "kaa": {
+  "done": 126,
+  "total": 694,
+  "faults": []
+ },
+ "kab-KAB": {
+  "done": 326,
+  "total": 694,
+  "faults": [
+   {
+    "key": "encrypted.tooltip",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "kk-KZ": {
+  "done": 80,
+  "total": 694,
+  "faults": [
+   {
+    "key": "buttons.menu",
+    "level": 3,
+    "kind": "Look-alike letter",
+    "about": "“Mәзір” mixes Latin and Cyrillic letters, so searching for the word fails"
+   }
+  ]
+ },
+ "km-KH": {
+  "done": 326,
+  "total": 694,
+  "faults": []
+ },
+ "ko-KR": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "ku-TR": {
+  "done": 344,
+  "total": 694,
+  "faults": []
+ },
+ "lt-LT": {
+  "done": 202,
+  "total": 694,
+  "faults": []
+ },
+ "lv-LV": {
+  "done": 305,
+  "total": 694,
+  "faults": []
+ },
+ "mr-IN": {
+  "done": 487,
+  "total": 694,
+  "faults": []
+ },
+ "my-MM": {
+  "done": 148,
+  "total": 694,
+  "faults": [
+   {
+    "key": "roomDialog.desc_shareLink",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "nb-NO": {
+  "done": 634,
+  "total": 694,
+  "faults": []
+ },
+ "nl-NL": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "toolBar.hand",
+    "level": 3,
+    "kind": "Still in English",
+    "about": "the same words as the original"
+   }
+  ]
+ },
+ "nn-NO": {
+  "done": 634,
+  "total": 694,
+  "faults": []
+ },
+ "oc-FR": {
+  "done": 453,
+  "total": 694,
+  "faults": []
+ },
+ "pa-IN": {
+  "done": 314,
+  "total": 694,
+  "faults": [
+   {
+    "key": "toolBar.lock",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "pl-PL": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "pt-BR": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "pt-PT": {
+  "done": 588,
+  "total": 694,
+  "faults": []
+ },
+ "ro-RO": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "ru-RU": {
+  "done": 641,
+  "total": 694,
+  "faults": [
+   {
+    "key": "toolBar.arrow",
+    "level": 3,
+    "kind": "Look-alike letter",
+    "about": "“Cтрелка” mixes Latin and Cyrillic letters, so searching for the word fails"
+   }
+  ]
+ },
+ "si-LK": {
+  "done": 399,
+  "total": 694,
+  "faults": [
+   {
+    "key": "alerts.confirmAddLibrary",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{numShapes}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "alerts.removeItemsFromsLibrary",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{count}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "errors.fileTooBig",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{maxSize}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "errors.brave_measure_text_error.line3",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "errors.brave_measure_text_error.line4",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "discordLink, issueLink is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "errorSplash.headingMain",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "errorSplash.clearCanvasMessage",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "errorSplash.trackedToSentry",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{eventId}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "errorSplash.openIssueMessage",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "button is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishDialog.noteDescription",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishDialog.noteGuidelines",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishDialog.noteLicense",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "publishSuccessDialog.content",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{authorName}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "publishSuccessDialog.content",
+    "level": 1,
+    "kind": "Missing link or button",
+    "about": "link is gone or half gone, so there is nothing to click"
+   },
+   {
+    "key": "toast.copyToClipboardAsPng",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{{exportColorScheme}}, {{exportSelection}} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "toast.fileSavedToFilename",
+    "level": 1,
+    "kind": "Missing blank",
+    "about": "{filename} is gone, so the reader never gets that detail"
+   },
+   {
+    "key": "alerts.invalidEncryptionKey",
+    "level": 2,
+    "kind": "Missing number",
+    "about": "22 is not in the translation"
+   },
+   {
+    "key": "errors.brave_measure_text_error.line1",
+    "level": 3,
+    "kind": "Missing emphasis",
+    "about": "bold is gone"
+   },
+   {
+    "key": "errors.brave_measure_text_error.line2",
+    "level": 3,
+    "kind": "Missing emphasis",
+    "about": "bold is gone"
+   },
+   {
+    "key": "overwriteConfirm.modal.loadFromFile.description",
+    "level": 3,
+    "kind": "Missing emphasis",
+    "about": "bold, br is gone"
+   },
+   {
+    "key": "overwriteConfirm.modal.shareableLink.description",
+    "level": 3,
+    "kind": "Missing emphasis",
+    "about": "bold, br is gone"
+   }
+  ]
+ },
+ "sk-SK": {
+  "done": 588,
+  "total": 694,
+  "faults": []
+ },
+ "sl-SI": {
+  "done": 608,
+  "total": 694,
+  "faults": []
+ },
+ "sv-SE": {
+  "done": 619,
+  "total": 694,
+  "faults": []
+ },
+ "ta-IN": {
+  "done": 464,
+  "total": 694,
+  "faults": [
+   {
+    "key": "errors.svgImageInsertError",
+    "level": 3,
+    "kind": "Stray space",
+    "about": "a space at the start or end"
+   }
+  ]
+ },
+ "th-TH": {
+  "done": 639,
+  "total": 694,
+  "faults": [
+   {
+    "key": "labels.chartType_radar",
+    "level": 2,
+    "kind": "Two choices, one name",
+    "about": "“Bar chart” and “Radar chart” have the same name, so the menu shows it twice"
+   }
+  ]
+ },
+ "tr-TR": {
+  "done": 578,
+  "total": 694,
+  "faults": []
+ },
+ "uk-UA": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "uz-UZ": {
+  "done": 2,
+  "total": 694,
+  "faults": []
+ },
+ "vi-VN": {
+  "done": 403,
+  "total": 694,
+  "faults": []
+ },
+ "zh-CN": {
+  "done": 641,
+  "total": 694,
+  "faults": []
+ },
+ "zh-HK": {
+  "done": 96,
+  "total": 694,
+  "faults": []
+ },
+ "zh-TW": {
+  "done": 607,
+  "total": 694,
+  "faults": []
+ }
+}
