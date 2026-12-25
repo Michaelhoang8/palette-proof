@@ -2,127 +2,127 @@ TAP version 13
 # Subtest: exact search improves a suboptimal greedy coloring
 ok 1 - exact search improves a suboptimal greedy coloring
   ---
-  duration_ms: 4.686274
+  duration_ms: 8.217858
   type: 'test'
   ...
 # Subtest: odd cycle proves three colors despite a two-vertex clique bound
 ok 2 - odd cycle proves three colors despite a two-vertex clique bound
   ---
-  duration_ms: 0.371423
+  duration_ms: 0.431702
   type: 'test'
   ...
 # Subtest: triangle-free Mycielski example requires four colors
 ok 3 - triangle-free Mycielski example requires four colors
   ---
-  duration_ms: 0.642991
+  duration_ms: 1.571312
   type: 'test'
   ...
 # Subtest: 200 random graphs match independent fixed-order exhaustive color enumeration
 ok 4 - 200 random graphs match independent fixed-order exhaustive color enumeration
   ---
-  duration_ms: 21.097043
+  duration_ms: 26.6272
   type: 'test'
   ...
 # Subtest: budget exhaustion preserves valid bounds and never claims infeasibility for an unresolved palette
 ok 5 - budget exhaustion preserves valid bounds and never claims infeasibility for an unresolved palette
   ---
-  duration_ms: 0.375172
+  duration_ms: 0.500126
   type: 'test'
   ...
 # Subtest: complete and edgeless graphs meet matching bounds without search
 ok 6 - complete and edgeless graphs meet matching bounds without search
   ---
-  duration_ms: 2.318462
+  duration_ms: 5.386183
   type: 'test'
   ...
 # Subtest: disconnected components can reuse colors
 ok 7 - disconnected components can reuse colors
   ---
-  duration_ms: 0.278978
+  duration_ms: 0.277608
   type: 'test'
   ...
 # Subtest: all budget-limited results bracket the independently known chromatic number
 ok 8 - all budget-limited results bracket the independently known chromatic number
   ---
-  duration_ms: 1.21993
+  duration_ms: 6.271393
   type: 'test'
   ...
 # Subtest: clique witnesses are pairwise adjacent and traces are bounded
 ok 9 - clique witnesses are pairwise adjacent and traces are bounded
   ---
-  duration_ms: 0.505167
+  duration_ms: 0.821914
   type: 'test'
   ...
 # Subtest: edge orientation has no semantic effect and input is not mutated
 ok 10 - edge orientation has no semantic effect and input is not mutated
   ---
-  duration_ms: 1.530012
+  duration_ms: 2.128584
   type: 'test'
   ...
 # Subtest: strict validation rejects loops, duplicate edges, unknown vertices and invalid limits
 ok 11 - strict validation rejects loops, duplicate edges, unknown vertices and invalid limits
   ---
-  duration_ms: 0.633455
+  duration_ms: 0.73139
   type: 'test'
   ...
 # Subtest: each kind of mistake is found, and a sound phrase is left alone
 ok 12 - each kind of mistake is found, and a sound phrase is left alone
   ---
-  duration_ms: 4.489606
+  duration_ms: 6.609336
   type: 'test'
   ...
 # Subtest: numbers count in any script
 ok 13 - numbers count in any script
   ---
-  duration_ms: 0.466648
+  duration_ms: 0.509644
   type: 'test'
   ...
 # Subtest: tags must close in order
 ok 14 - tags must close in order
   ---
-  duration_ms: 0.158833
+  duration_ms: 0.249336
   type: 'test'
   ...
 # Subtest: damage planted in thousands of real phrases is all found
 ok 15 - damage planted in thousands of real phrases is all found
   ---
-  duration_ms: 65.5106
+  duration_ms: 83.854062
   type: 'test'
   ...
 # Subtest: an English file checked against itself has only untranslated phrases
 ok 16 - an English file checked against itself has only untranslated phrases
   ---
-  duration_ms: 7.130318
+  duration_ms: 5.921592
   type: 'test'
   ...
 # Subtest: two menu items with one name are found once
 ok 17 - two menu items with one name are found once
   ---
-  duration_ms: 0.200665
+  duration_ms: 0.389208
   type: 'test'
   ...
 # Subtest: JSON and gettext files are read
 ok 18 - JSON and gettext files are read
   ---
-  duration_ms: 0.68965
+  duration_ms: 1.303292
   type: 'test'
   ...
 # Subtest: a spreadsheet cannot be made to run a formula
 ok 19 - a spreadsheet cannot be made to run a formula
   ---
-  duration_ms: 0.142299
+  duration_ms: 0.335847
   type: 'test'
   ...
 # Subtest: the published mistakes and page are current
 ok 20 - the published mistakes and page are current
   ---
-  duration_ms: 144.401148
+  duration_ms: 224.267124
   type: 'test'
   ...
 # Subtest: independent source/alpha/threshold oracle rejects altered or incomplete reports
 ok 21 - independent source/alpha/threshold oracle rejects altered or incomplete reports
   ---
-  duration_ms: 159.703831
+  duration_ms: 193.042405
   type: 'test'
   ...
 1..21
@@ -133,4 +133,4 @@ ok 21 - independent source/alpha/threshold oracle rejects altered or incomplete 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 646.914343
+# duration_ms 900.736953

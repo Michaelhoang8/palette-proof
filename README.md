@@ -24,7 +24,7 @@ This checker finds those mistakes without knowing the language. I ran it on the 
 - Each translation is compared with the original for its shape: blanks to fill in, links and buttons, numbers in any script, mixed alphabets, stray spaces, and menus where two choices read the same.
 - To test it, the test suite damages hundreds of correct phrases in seven languages. Every planted mistake has to be found.
 - It can't judge whether a translation is good, natural or polite. Only a speaker can.
-- Most of the broken phrases (16 of 24) are in Sinhala, where many long messages were shortened to a few words.
+- The app only offers languages that are at least 85% translated. Eight of the 24 broken phrases are in languages people can pick today: Arabic, Hebrew, Persian, Spanish and Hindi. The other 16 are in Sinhala, which isn't offered yet.
 - `node letters/build.mjs` runs it all again in a second.
 - Phrases are from [Excalidraw](https://github.com/excalidraw/excalidraw) as of 22 December 2026, under its [MIT licence](letters/phrases/LICENSE). This project isn't connected to it.
 </details>

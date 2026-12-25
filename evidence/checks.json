@@ -1,5 +1,5 @@
 {
-  "executed_utc": "2026-12-24T19:53:58.311605+00:00",
+  "executed_utc": "2026-12-25T00:18:37.133971+00:00",
   "passed": true,
   "source_sha256": {
     ".github/workflows/test.yml": "a8885a9fca9f5a0130b6f6de006359f778f8ebab148f8de04c0c1d01feb1329c",
@@ -65,7 +65,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/python.log",
-      "log_sha256": "223661a49cb8b2aba8ff55e207f3ff4b49ca6ce052c1d48d9d3d690aca15cdb0"
+      "log_sha256": "a288882d558989cc109844a86f534897490e01a7c508ebd95028e512d8204a57"
     },
     {
       "command": [
@@ -74,7 +74,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/node.log",
-      "log_sha256": "0ca638c96b7f9209636e141699f93c2345ce4d01584b1abff2e176b957d4c8d8"
+      "log_sha256": "143dd6ec1b206364d73c363aebca0cb02fee59c96d46836a9a3a9c3684f32d40"
     },
     {
       "command": [
@@ -93,7 +93,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/reference.log",
-      "log_sha256": "6053c43a9b35dc91c9dd8088f90a036efc8e2460c33e380d0ad2deff12171eab"
+      "log_sha256": "e36639eb9d9e2812cbeede0b5ac44a4346aa338a9d42294cef9af866a54a20a0"
     },
     {
       "command": [
@@ -105,7 +105,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/build.log",
-      "log_sha256": "31a03fa6cff301a5de03130315985111cb0d6fcd6dd4c9ad0e803a1b07c9d74a"
+      "log_sha256": "0c3d42483ed67c780a5313b2ac9be47f59c266b7a6d01d33e57597729a1eda44"
     }
   ],
   "browser_scope": "Browser checks run separately in scripts/browser_checks.py and are not covered here."
