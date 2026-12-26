@@ -206,7 +206,7 @@ def document(raw):
         text(
             item["note"],
             1200,
-            "Manual evidence",
+            "What you did and saw",
             empty=item["status"] == "not_assessed",
         )
     return raw

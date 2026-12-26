@@ -1,4 +1,0 @@
-
-> palette-proof@2.0.0 check
-> node --check core.js && node --check app.js && node --check worker.js && node --check scripts/reference.mjs
-

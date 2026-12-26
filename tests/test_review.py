@@ -273,8 +273,7 @@ class PersistenceTests(unittest.TestCase):
                 "/assets/../run.py",
             ]:
                 self.assertEqual(call("GET", path)[0], 404)
-            self.assertEqual(call("GET", "/fonts/display.ttf")[0], 200)
-            self.assertEqual(call("GET", "/graph/")[0], 200)
+            self.assertEqual(call("GET", "/fonts/text.woff2")[0], 200)
         finally:
             server.shutdown()
             server.server_close()

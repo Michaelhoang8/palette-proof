@@ -53,7 +53,7 @@ def initial_document():
     specs = [
         (
             "body-dark",
-            "Body on dark",
+            "Text on dark grey",
             "text.light",
             "bg.dark",
             "text",
@@ -64,7 +64,7 @@ def initial_document():
         ),
         (
             "body-primary",
-            "Body on primary",
+            "Text on navy",
             "text.light",
             "bg.primary",
             "text",
@@ -75,7 +75,7 @@ def initial_document():
         ),
         (
             "large-title",
-            "Large heading",
+            "Big heading",
             "text.light",
             "bg.primary",
             "text",
@@ -86,7 +86,7 @@ def initial_document():
         ),
         (
             "supporting-dark",
-            "Secondary on dark · trial",
+            "Quiet text on dark grey",
             "text.secondary",
             "bg.dark",
             "text",
@@ -97,7 +97,7 @@ def initial_document():
         ),
         (
             "link-dark",
-            "Default link on dark · trial",
+            "Link on dark grey",
             "link.default",
             "bg.dark",
             "text",
@@ -108,7 +108,7 @@ def initial_document():
         ),
         (
             "light-link",
-            "Light link on primary",
+            "Pale link on navy",
             "link.light",
             "bg.primary",
             "text",
@@ -119,7 +119,7 @@ def initial_document():
         ),
         (
             "button-focus",
-            "Focused button label",
+            "Button you’ve tabbed to",
             "focus.text",
             "focus.background",
             "text",
@@ -130,7 +130,7 @@ def initial_document():
         ),
         (
             "focus-adjacent",
-            "Focus ring against dark · trial",
+            "Ring round it, on dark grey",
             "focus.border",
             "bg.dark",
             "boundary",
@@ -141,7 +141,7 @@ def initial_document():
         ),
         (
             "border-dark",
-            "Control boundary against dark",
+            "Box outline on dark grey",
             "border.default",
             "bg.dark",
             "boundary",
@@ -152,7 +152,7 @@ def initial_document():
         ),
         (
             "danger-label",
-            "Danger button label",
+            "Delete button",
             "text.light",
             "danger.background",
             "text",
@@ -163,7 +163,7 @@ def initial_document():
         ),
         (
             "danger-dark",
-            "Danger text on dark · trial",
+            "Warning text on dark grey",
             "danger.text",
             "bg.dark",
             "text",
@@ -174,7 +174,7 @@ def initial_document():
         ),
         (
             "body-white",
-            "Body on white",
+            "Text on white",
             "text.primary",
             "bg.white",
             "text",
@@ -185,7 +185,7 @@ def initial_document():
         ),
         (
             "secondary-white",
-            "Secondary on white",
+            "Quiet text on white",
             "text.secondary",
             "bg.white",
             "text",
@@ -207,7 +207,7 @@ def initial_document():
         ),
         (
             "visited-white",
-            "Visited link on white",
+            "Link you’ve clicked",
             "link.visited",
             "bg.white",
             "text",
@@ -218,7 +218,7 @@ def initial_document():
         ),
         (
             "inactive-label",
-            "Declared inactive control",
+            "Button that’s off",
             "disabled.text",
             "disabled.background",
             "text",
@@ -229,7 +229,7 @@ def initial_document():
         ),
         (
             "overlay-dark",
-            "Translucent text · fixture",
+            "See-through text",
             "study.overlay",
             "bg.dark",
             "text",
@@ -240,7 +240,7 @@ def initial_document():
         ),
         (
             "transparent-surface",
-            "Explicit canvas · fixture",
+            "See-through background",
             "text.light",
             "study.transparent",
             "text",
@@ -262,13 +262,13 @@ def initial_document():
             "font_weight": weight,
             "level": level,
             "inactive": inactive,
-            "sample": "Review the details before continuing.",
+            "sample": "Check your answers before you send them.",
         }
         for ident, label, fg, bg, kind, size, weight, level, inactive in specs
     ]
     doc = {
         "schema": 1,
-        "name": "GC tokens · authored usage study",
+        "name": "Government of Canada colours",
         "tokens": tokens,
         "pairs": pairs,
         "manual": {key: {"status": "not_assessed", "note": ""} for key in MANUAL_IDS},

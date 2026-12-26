@@ -301,35 +301,5 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const { output, summary } = execute();
-  fs.mkdirSync(path.join(ROOT, "evidence"), { recursive: true });
-  const files = [
-    "proof/analysis.py",
-    "proof/contract.py",
-    "proof/source.py",
-    "scripts/analysis_batch.py",
-    "scripts/reference.mjs",
-    "sources/study.json",
-  ];
-  summary.executed_utc = new Date().toISOString();
-  summary.source_sha256 = Object.fromEntries(
-    files.map((name) => [
-      name,
-      hash(
-        fs
-          .readFileSync(path.join(ROOT, name))
-          .toString()
-          .replaceAll("\r\n", "\n"),
-      ),
-    ]),
-  );
-  fs.writeFileSync(
-    path.join(ROOT, "evidence/reference.json"),
-    JSON.stringify(summary, null, 2) + "\n",
-  );
-  fs.writeFileSync(
-    path.join(ROOT, "evidence/baseline-report.json"),
-    JSON.stringify(output.report, null, 2) + "\n",
-  );
-  console.log(JSON.stringify(summary, null, 2));
+  console.log(JSON.stringify(execute().summary, null, 2));
 }

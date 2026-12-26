@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "GC tokens \u00b7 authored usage study",
+  "name": "Government of Canada colours",
   "tokens": {
     "color.black": {
       "value": "#000000"
@@ -440,7 +440,7 @@
   "pairs": [
     {
       "id": "body-dark",
-      "label": "Body on dark",
+      "label": "Text on dark grey",
       "foreground": "text.light",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -449,11 +449,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "body-primary",
-      "label": "Body on primary",
+      "label": "Text on navy",
       "foreground": "text.light",
       "background": "bg.primary",
       "canvas": "#17191f",
@@ -462,11 +462,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "large-title",
-      "label": "Large heading",
+      "label": "Big heading",
       "foreground": "text.light",
       "background": "bg.primary",
       "canvas": "#17191f",
@@ -475,11 +475,11 @@
       "font_weight": 600,
       "level": "AAA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "supporting-dark",
-      "label": "Secondary on dark \u00b7 trial",
+      "label": "Quiet text on dark grey",
       "foreground": "text.secondary",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -488,11 +488,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "link-dark",
-      "label": "Default link on dark \u00b7 trial",
+      "label": "Link on dark grey",
       "foreground": "link.default",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -501,11 +501,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "light-link",
-      "label": "Light link on primary",
+      "label": "Pale link on navy",
       "foreground": "link.light",
       "background": "bg.primary",
       "canvas": "#17191f",
@@ -514,11 +514,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "button-focus",
-      "label": "Focused button label",
+      "label": "Button you’ve tabbed to",
       "foreground": "focus.text",
       "background": "focus.background",
       "canvas": "#17191f",
@@ -527,11 +527,11 @@
       "font_weight": 600,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "focus-adjacent",
-      "label": "Focus ring against dark \u00b7 trial",
+      "label": "Ring round it, on dark grey",
       "foreground": "focus.border",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -540,11 +540,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "border-dark",
-      "label": "Control boundary against dark",
+      "label": "Box outline on dark grey",
       "foreground": "border.default",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -553,11 +553,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "danger-label",
-      "label": "Danger button label",
+      "label": "Delete button",
       "foreground": "text.light",
       "background": "danger.background",
       "canvas": "#17191f",
@@ -566,11 +566,11 @@
       "font_weight": 600,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "danger-dark",
-      "label": "Danger text on dark \u00b7 trial",
+      "label": "Warning text on dark grey",
       "foreground": "danger.text",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -579,11 +579,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "body-white",
-      "label": "Body on white",
+      "label": "Text on white",
       "foreground": "text.primary",
       "background": "bg.white",
       "canvas": "#17191f",
@@ -592,11 +592,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "secondary-white",
-      "label": "Secondary on white",
+      "label": "Quiet text on white",
       "foreground": "text.secondary",
       "background": "bg.white",
       "canvas": "#17191f",
@@ -605,7 +605,7 @@
       "font_weight": 400,
       "level": "AAA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "link-white",
@@ -618,11 +618,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "visited-white",
-      "label": "Visited link on white",
+      "label": "Link you’ve clicked",
       "foreground": "link.visited",
       "background": "bg.white",
       "canvas": "#17191f",
@@ -631,11 +631,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "inactive-label",
-      "label": "Declared inactive control",
+      "label": "Button that’s off",
       "foreground": "disabled.text",
       "background": "disabled.background",
       "canvas": "#17191f",
@@ -644,11 +644,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": true,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "overlay-dark",
-      "label": "Translucent text \u00b7 fixture",
+      "label": "See-through text",
       "foreground": "study.overlay",
       "background": "bg.dark",
       "canvas": "#17191f",
@@ -657,11 +657,11 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     },
     {
       "id": "transparent-surface",
-      "label": "Explicit canvas \u00b7 fixture",
+      "label": "See-through background",
       "foreground": "text.light",
       "background": "study.transparent",
       "canvas": "#17191f",
@@ -670,7 +670,7 @@
       "font_weight": 400,
       "level": "AA",
       "inactive": false,
-      "sample": "Review the details before continuing."
+      "sample": "Check your answers before you send them."
     }
   ],
   "manual": {

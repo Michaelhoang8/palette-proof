@@ -1,8 +1,32 @@
 # Palette Proof
 
-Two tools that catch design mistakes most people never see. One finds what breaks when an app is translated. The other checks whether colours have enough contrast to read.
+Most people never notice the button their grandmother can’t read. This project finds it, and other design mistakes that only show up for somebody else.
 
-## Lost in the post: what breaks in translation
+<p align="center"><img src="eyes/film.webp" alt="An optician’s eye chart made of real website buttons. The faint ones blur away, then come back when their white writing turns black" width="100%"></p>
+
+**Download the repo and open [`eyes/index.html`](eyes/index.html) in a browser.** Nothing to install.
+
+| Try this | What it does |
+| --- | --- |
+| **Which one’s too faint?** | Two real buttons, about the same colour. Spot the one an eighty year old would struggle with. |
+| **Borrow somebody’s eyes** | 166 buttons from 30 kits people build websites with, as an eye chart. 39 are too faint. |
+| **It’s the white writing** | All 39 have white or nearly white writing on something bright. Turn it black and every one passes. |
+| **Test your colours** | Pick two colours and get the smallest change that works, or paste a whole CSS file and download the list. |
+
+There’s more in here: [what breaks when an app is translated](#lost-in-the-post) and [a colour check for a whole design](#colour-check).
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`eyes/measure.py`](eyes/measure.py) fetches each kit from npm at a fixed version, draws its own buttons in a real browser and reads the colours off them. `--check` does it again and complains if anything moved.
+- Contrast runs from 1 to 21. The rule most accessibility laws use (WCAG AA) asks for 4.5, which [the W3C explains](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) as what eyes have usually lost by around 80.
+- When a colour fails, [`eyes/contrast.js`](eyes/contrast.js) makes it lighter or darker a thousandth at a time, without changing what colour it is, until it passes.
+- These are the kits’ starting colours. Most let you change them. Hovering, links and dark themes aren’t here.
+- One of the 39 misses by less than a hundredth.
+- The CSS reader is a simple one. It only sees colours set in the same rule, so it can miss some.
+</details>
+
+## Lost in the post
 
 <p align="center"><img src="docs/screenshots/letters.webp" alt="Fifty-six postage stamps, one for each language, some with a red postmark counting mistakes. Opening one shows the broken phrases" width="100%"></p>
 
@@ -29,70 +53,38 @@ This checker finds those mistakes without knowing the language. I ran it on the 
 - Phrases are from [Excalidraw](https://github.com/excalidraw/excalidraw) as of 22 December 2026, under its [MIT licence](letters/phrases/LICENSE). This project isn't connected to it.
 </details>
 
-## Colour contrast review
+## Colour check
 
-Inspect color-token usage, trace aliases, record manual accessibility observations, and save review revisions. The main workspace combines a large live specimen with an editable usage contract, a ratio matrix and an append-only review history. It runs locally with React, TypeScript, Python and SQLite.
+<p align="center"><img src="docs/screenshots/colour-check.webp" alt="A blue link on dark grey, scored 1.38 and marked too faint, with settings to change it" width="100%"></p>
 
-The source is **134 published GC Design System color tokens**, pinned to version 1.6.0. Two transparency tokens and 18 usage contexts are clearly identified as authored study fixtures. The initial study has 13 contexts meeting their declared ratio, four below it and one declared inactive. These results describe the study, not the accessibility of the GC Design System or a government website.
+For checking a whole design and not just one button. It starts with the 134 colours the Government of Canada publishes for its websites, in 18 places I made up, like a link on dark grey. Change one colour and see everywhere it moved.
 
-### Run
-
-Requires Python 3.11–3.13 and Node 24 with npm. No account, API key or external service is required at runtime.
+It’s a React and TypeScript page with a small Python server. It needs Python 3.11 or newer, and Node 24.
 
 ```sh
 npm --prefix web ci
 npm --prefix web run build
-python run.py --port 8904
+python run.py
 ```
 
-Open **http://127.0.0.1:8904/**. The default database is `.runtime/reviews.sqlite`. Use `--database PATH` for a separate review workspace. Source and font files are bundled; npm is needed only to install build dependencies.
+Then open http://127.0.0.1:8904.
 
-### Review a change
+<details>
+<summary>How it works, and its limits</summary>
 
-1. Select a context, inspect its specimen and expand the calculation details. The foreground/background token chains and effective composited colors are retained in the report.
-2. Edit the declared role, text size, weight, target, canvas or selected token. A shared primitive can change several contexts through aliases; the changed-context count compares against the selected saved revision.
-3. Use **Token matrix** for exploratory ratios. Its fixed canvas and lack of usage-specific thresholds are explicit.
-4. Record keyboard, focus, accessible-name, reflow and non-color-cue observations in **Manual review**. A recorded pass or issue requires a note; unassessed checks never become automatic passes.
-5. Add a revision note and save. A stale browser cannot overwrite a newer revision. An identical uncertain save can be retried with the same key; a changed payload cannot reuse that key.
-6. Compare a historical revision and download its complete document, numerical report and hashes. Imports accept the review document or a documented, bounded DTCG color subset.
+- Some colours are set to follow another. It keeps track, so changing one shows every place that follows it.
+- Every save is kept with a note saying why, and nothing is overwritten. If two people have it open, the second to save is told.
+- See-through colours are laid over what’s behind them first.
+- There’s a page for the things a computer can’t check, like whether it works without a mouse. It won’t let you tick one without saying what you did.
+- The contrast sums are written twice, in Python and in JavaScript, and compared on 2,000 random pairs.
+- It opens colour files in the DTCG format that design tools export, or its own.
+- The 18 places are examples, so none of this says a government website is hard to read.
+- Tests: `python -m unittest discover -s tests`, `node --test` and `python scripts/browser_checks.py`.
+</details>
 
-Unsaved changes are held in the browser only. **Reload saved** deliberately discards them. A saved report is an immutable snapshot; it is distinct from an unsaved draft export.
+## Where it comes from
 
-### What the calculations mean
-
-The engine resolves whole-token aliases, composites encoded sRGB foreground over background over an explicit opaque canvas, then computes WCAG relative luminance and contrast. It uses the unrounded ratio for AA/AAA decisions and the declared CSS text size/weight for large-text thresholds. Boundary checks cover one declared essential boundary against one adjacent color.
-
-Contrast is one part of accessibility. This tool does not inspect a page DOM, establish focus area or occlusion, validate screen-reader behavior, inspect gradients/images, or certify WCAG conformance. Font rasterization and visual perception are outside the scalar color calculation. See the [numerical and import contract](docs/CONTRAST_CONTRACT.md).
-
-### Evidence
-
-`python scripts/validate.py` executes the retained checks and rewrites their command logs and source hashes. Current local evidence covers:
-
-- 17 Python tests: strict import, thresholds, alias ownership, transactional revisions, concurrent stale saves, integrity failures and actual HTTP boundaries.
-- 12 Node tests: the preserved graph solver tests plus mutations against an independently implemented JavaScript contrast/source oracle.
-- All 134 published tokens, 18 usage contexts, 64 matrix cells, 2,000 seeded compositing cases and 96 threshold combinations; maximum observed ratio difference `3.552713678800501e-15`.
-- TypeScript compilation and the actual Vite production build.
-
-[Executed checks](evidence/checks.json), [independent reference](evidence/reference.json), [baseline report](evidence/baseline-report.json) and [peer review](evidence/independent-review.json) retain their exact execution scope. The [successful hosted run](https://github.com/Michaelhoang8/palette-proof/actions/runs/46311022210) passed Linux/Windows checks and actual Chromium workflows: downloads, conflicting saves, keyboard focus, narrow reflow and an axe scan of app chrome. That scan found zero violations in its selected rules; intentionally varied contrast specimens were excluded. This does not establish complete accessibility conformance. [Retained hosted evidence](evidence/hosted-browser-provenance.json).
-
-The browser review exercised alias edits, two-browser conflicts, revision downloads, one keyboard/focus transition, mobile reflow and the preserved graph solver. [Browser observations](evidence/browser-review.json) and [independent download reconciliation](evidence/browser-export-verification.json) retain the exact scope. The latter matches both downloads to read-only SQLite and independently recomputes their numerical results (maximum difference `1.7763568394002505e-15`).
-
-### Running-workflow screenshots
-
-These are original captures of the running app. [The capture manifest](docs/screenshots/manifest.json) records exact JPEG hashes, dimensions and the small changes made during review.
-
-![Color usage specimen](docs/screenshots/specimen.jpg)
-
-![Shared-token alias impact](docs/screenshots/alias-impact.jpg)
-
-![Immutable review history](docs/screenshots/history.jpg)
-
-[Source and scope](docs/screenshots/source.jpg) · [Below-ratio context](docs/screenshots/declared-failure.jpg) · [Ratio matrix](docs/screenshots/matrix.jpg) · [Stale-save conflict](docs/screenshots/conflict.jpg) · [Scoped manual observations](docs/screenshots/manual-review.jpg) · [Mobile workspace](docs/screenshots/mobile.jpg) · [Mobile dependency trace](docs/screenshots/mobile-trace.jpg) · [Preserved graph solver](docs/screenshots/legacy.jpg)
-
-### Project context
-
-The original graph-coloring project remains available at **/graph/** with its solver and tests preserved. Its [original documentation](docs/legacy/README.md) and historical images remain available; those images predate the rebuilt dark theme.
-
-[Architecture](docs/ARCHITECTURE.md) · [Data and licences](docs/DATA.md) · [Runbook](docs/RUNBOOK.md) · [Validation scope](docs/VALIDATION.md)
-
-Original project code is MIT licensed. GC token files retain their upstream MIT licence; Bricolage Grotesque and Geist Mono retain their SIL Open Font Licences.
+- Buttons: 30 open-source kits, listed with their versions and licences in [`eyes/kits.json`](eyes/kits.json). I’m not connected to any of them.
+- Colours: [GC Design System tokens](https://design-system.canada.ca/en/styles/colour/) 1.6.0, MIT.
+- Phrases: Excalidraw, MIT, credited [above](#lost-in-the-post).
+- Fonts: Rokkitt and Schibsted Grotesk, SIL Open Font License. Code is [MIT](LICENSE).

@@ -27,8 +27,8 @@ def handler_for(store, web_root=None):
     web = Path(web_root or ROOT / "web/dist")
     assets = {
         "/": (web / "index.html", "text/html"),
-        "/fonts/display.ttf": (ROOT / "web/public/fonts/display.ttf", "font/ttf"),
-        "/fonts/mono.ttf": (ROOT / "web/public/fonts/mono.ttf", "font/ttf"),
+        "/fonts/chart.woff2": (ROOT / "web/public/fonts/chart.woff2", "font/woff2"),
+        "/fonts/text.woff2": (ROOT / "web/public/fonts/text.woff2", "font/woff2"),
     }
     for p in (web / "assets").glob("*"):
         if p.is_file() and p.suffix in (".js", ".css", ".ttf", ".woff2"):
@@ -41,13 +41,6 @@ def handler_for(store, web_root=None):
                     ".woff2": "font/woff2",
                 }[p.suffix],
             )
-    for name in ("index.html", "style.css", "app.js", "core.js", "worker.js"):
-        assets["/graph/" + ("" if name == "index.html" else name)] = (
-            ROOT / name,
-            {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}[
-                Path(name).suffix
-            ],
-        )
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.0"

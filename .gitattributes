@@ -1,12 +1,8 @@
 * text=auto eol=lf
-*.ttf -text
-*.png -text
-*.jpg -text
-*.mp4 -text
 sources/gcds/* -text
-web/public/fonts/* -text
-web/public/fonts/*-OFL.txt -whitespace
-evidence/browser-revision-*.json -text
+web/public/fonts/* -text -whitespace
+eyes/fonts/* -text -whitespace
 letters/page/text* -text -whitespace
 letters/phrases/** -text -whitespace
-*.webp -text
+*.webp binary
+*.woff2 binary

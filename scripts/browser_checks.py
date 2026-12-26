@@ -1,4 +1,4 @@
-"""CI browser checks. Interactive review is recorded separately in evidence/browser-review.json."""
+"""Use the colour check in a real browser, with two people open at once."""
 
 import json
 import os
@@ -63,16 +63,17 @@ def main():
 
             page.goto(url)
             ready(page)
+            page.screenshot(path=str(OUT / "desktop.png"))
             page.keyboard.press("Tab")
-            expect(page.get_by_role("link", name="Skip to review")).to_be_focused()
+            expect(page.get_by_role("link", name="Skip to the colours")).to_be_focused()
             page.keyboard.press("Enter")
             expect(page.locator("#review-content")).to_be_focused()
-            page.get_by_role("button", name="Source & scope", exact=True).click()
+            page.get_by_role("button", name="About the data", exact=True).click()
             expect(page.locator("dialog")).to_be_visible()
             page.keyboard.press("Escape")
             expect(page.locator("dialog")).not_to_be_visible()
             expect(
-                page.get_by_role("button", name="Source & scope", exact=True)
+                page.get_by_role("button", name="About the data", exact=True)
             ).to_be_focused()
             page.evaluate(
                 (ROOT / "web/node_modules/axe-core/axe.min.js").read_text(
@@ -90,30 +91,30 @@ def main():
             peer = context.new_page()
             peer.goto(url)
             ready(peer)
-            page.get_by_role("button", name="Token matrix", exact=True).click()
-            page.get_by_label("Token", exact=True).select_option("color.white")
-            page.get_by_label("Value or alias", exact=True).fill("#c5bdd1")
-            page.get_by_role("button", name="Apply to draft", exact=True).click()
+            page.get_by_role("button", name="The colours", exact=True).click()
+            page.get_by_label("Which one?", exact=True).select_option("color.white")
+            page.get_by_label("Set it to", exact=True).fill("#c5bdd1")
+            page.get_by_role("button", name="Try it", exact=True).click()
             ready(page)
-            page.get_by_label("Revision note", exact=True).fill(
+            page.get_by_label("Why?", exact=True).fill(
                 "Controlled browser test: edit a shared primitive."
             )
-            page.get_by_role("button", name="Save revision", exact=True).click()
-            expect(page.get_by_role("status")).to_contain_text("Revision 2 saved")
+            page.get_by_role("button", name="Save", exact=True).click()
+            expect(page.get_by_role("status")).to_contain_text("Saved as number 2")
             ready(page)
-            peer.get_by_label("Foreground token", exact=True).select_option(
+            peer.get_by_label("Text colour", exact=True).select_option(
                 "text.secondary"
             )
             ready(peer)
-            peer.get_by_label("Revision note", exact=True).fill(
+            peer.get_by_label("Why?", exact=True).fill(
                 "Controlled stale browser revision."
             )
-            peer.get_by_role("button", name="Save revision", exact=True).click()
+            peer.get_by_role("button", name="Save", exact=True).click()
             expect(peer.get_by_role("alert")).to_contain_text("newer revision")
 
-            page.get_by_role("button", name="Revision history", exact=True).click()
+            page.get_by_role("button", name="What was saved", exact=True).click()
             with page.expect_download() as download:
-                page.get_by_role("link", name="Download saved report").first.click()
+                page.get_by_role("link", name="Download it").first.click()
             target = OUT / "saved-review.json"
             download.value.save_as(target)
             exported = json.loads(target.read_text(encoding="utf-8"))
@@ -129,25 +130,25 @@ def main():
                 }
             )
             expect(page.get_by_role("alert")).to_contain_text("Duplicate JSON member")
-            page.get_by_role("button", name="Reload saved", exact=True).click()
+            page.get_by_role("button", name="Go back to what I saved", exact=True).click()
             ready(page)
-            page.get_by_role("button", name="Manual review", exact=True).click()
-            page.get_by_label("Keyboard operation outcome", exact=True).select_option(
+            page.get_by_role("button", name="Other checks", exact=True).click()
+            page.get_by_label("Works without a mouse: what happened", exact=True).select_option(
                 "observed_pass"
             )
-            expect(page.get_by_role("alert")).to_contain_text("Manual evidence")
+            expect(page.get_by_role("alert")).to_contain_text("What you did and saw")
             keyboard_section = page.locator(".manual-checks > section").filter(
-                has=page.get_by_role("heading", name="Keyboard operation", exact=True)
+                has=page.get_by_role("heading", name="Works without a mouse", exact=True)
             )
             keyboard_section.get_by_label(
-                "Observation and conditions", exact=True
+                "What you did and saw", exact=True
             ).fill("CI Chromium: skip link and dialog Escape/focus return tested.")
             ready(page)
             page.set_viewport_size({"width": 390, "height": 844})
             assert page.evaluate(
                 "document.documentElement.scrollWidth <= window.innerWidth"
             )
-            page.get_by_role("button", name="Specimen", exact=True).click()
+            page.get_by_role("button", name="Look at it", exact=True).click()
             ready(page)
             assert page.evaluate(
                 "document.documentElement.scrollWidth <= window.innerWidth"
@@ -168,39 +169,15 @@ def main():
                 }
             )
             expect(page.get_by_role("status")).to_contain_text(
-                "Imported as an unsaved draft"
+                "Opened. It isn’t saved yet"
             )
             ready(page)
-            page.get_by_text("Calculation and dependency trace", exact=True).click()
-            expect(page.get_by_label("Opaque canvas", exact=True)).to_have_value(
+            page.get_by_text("How it’s worked out", exact=True).click()
+            expect(page.get_by_label("What’s behind the background", exact=True)).to_have_value(
                 json.dumps(canvas_doc["pairs"][0]["canvas"], separators=(",", ":"))
             )
             assert not errors, errors
-            result = {
-                "passed": True,
-                "engine": "actual Chromium via Playwright",
-                "axe_version": axe["testEngine"]["version"],
-                "axe_violations": 0,
-                "axe_scope": "Application chrome, excluding intentionally varied contrast specimens. No complete WCAG or assistive-technology conformance claim.",
-                "keyboard_checks": [
-                    "skip link",
-                    "native dialog Escape and focus return",
-                ],
-                "workflows": [
-                    "token alias impact",
-                    "save revision",
-                    "two-browser stale conflict",
-                    "actual saved report download",
-                    "duplicate-key import rejection",
-                    "manual evidence required",
-                    "390 px reflow",
-                    "legal object-canvas import and rendered trace",
-                ],
-                "page_errors": errors,
-            }
-            (OUT / "checks.json").write_text(
-                json.dumps(result, indent=2) + "\n", encoding="utf-8"
-            )
+            print("colour check works for two people, on a desktop and a phone")
         except BaseException:
             if page:
                 try:

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you read the button?</title>
+<meta name="description" content="@@ALL@@ buttons from @@KITS@@ kits people build websites with. @@BAD@@ are too faint for a typical eighty year old. Spot them, then check your own colours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='white'/%3E%3Cpath d='M3 2h10v3h-2V4H7v3h3v2H7v3h4v-1h2v3H3v-2h1V4H3z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Chart;src:url(data:font/woff2;base64,@@CHART@@) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format('woff2');font-weight:400 900;font-display:block}
+:root{--wall:#bcd8d2;--box:#fffef9;--ink:#121212;--red:#c8102e;--green:#00704a;--grey:#55605d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.5 Text,sans-serif}
+h1,h2,h3,p{margin:0}
+/* A lit chart hanging on the wall at the optician's */
+.box{background:var(--box);max-width:1120px;margin:0 auto 64px;padding:56px 64px;border:12px solid #2b2f2e;border-radius:8px;box-shadow:0 0 0 2px #0002,0 0 90px 18px #fffef9b0}
+.hook{width:120px;height:46px;margin:0 auto;border:solid #2b2f2e;border-width:0 5px;transform:perspective(60px) rotateX(18deg)}
+header .box{text-align:center;padding-block:44px 36px}
+h1{font-family:Chart;font-weight:800;text-transform:uppercase;line-height:.98}
+h1 span{display:block;letter-spacing:.14em;margin-right:-.14em}
+h1 .a{font-size:clamp(6rem,21vw,15rem);line-height:.84}
+h1 .b{font-size:clamp(3.1rem,11vw,8rem)}
+h1 .c{font-size:clamp(2.15rem,7.6vw,5.4rem)}
+.duo{height:16px;margin:22px 0;background:linear-gradient(90deg,var(--red) 50%,var(--green) 50%)}
+.d{font-size:clamp(1.35rem,3.2vw,2.1rem);line-height:1.25;font-weight:700;margin-bottom:12px}
+.e{font-size:1.15rem}
+h2{font:800 clamp(2.5rem,6vw,4.2rem)/.95 Chart,serif;margin-bottom:14px}
+h3{font-size:1.2rem;margin-bottom:10px}
+.lead{font-size:1.15rem;max-width:62ch;margin-bottom:28px}
+.ui{font:700 1rem Text,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:11px 20px;cursor:pointer}
+.ui:hover{background:#dcebe7}
+.ui.go,.ui[aria-pressed=true]{background:var(--ink);color:#fff}
+.ui.go:hover{background:#3d4341}
+:focus-visible{outline:4px solid #0057d9;outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.pick{display:grid;place-items:center;gap:18px;background:#fff;border:2px solid #cdd3d1;border-radius:8px;padding:56px 14px 22px;cursor:pointer;font:inherit;color:inherit}
+.pick:hover:enabled{border-color:var(--ink)}
+.pick:disabled{cursor:default;color:var(--ink)}
+.pick .note{min-height:3.1em;font-size:1.05rem;text-align:center}
+.pick.bad{border:5px solid var(--red);padding:53px 11px 19px}
+.pick.good{border:5px solid var(--green);padding:53px 11px 19px}
+.kit{display:inline-block;font-family:Text,sans-serif;white-space:nowrap;border:.08em solid transparent;line-height:1.2}
+.turn{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;min-height:52px}
+.turn p{font-size:1.2rem;font-weight:700;flex:1 1 280px}
+.eyes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.count{font-size:1.5rem;font-weight:700;margin-bottom:26px}
+.chart{display:grid;gap:18px;justify-items:center}
+.line{display:flex;flex-wrap:wrap;gap:.55em;justify-content:center}
+.line button{all:unset;cursor:pointer;transition:filter .5s,opacity .5s;border-radius:4px}
+.line button:focus-visible{outline:4px solid #0057d9;outline-offset:3px}
+.line button.lost{filter:blur(.28em) grayscale(.4);opacity:.45}
+.line button.on{outline:4px solid var(--ink);outline-offset:3px;filter:none;opacity:1}
+.about{margin-top:34px;border-top:3px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:20px;align-items:end;min-height:120px}
+.about div{display:grid;gap:10px;justify-items:start}
+.about b{font-size:1.3rem}
+.wall{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.wall .kit,.wall .kit *{transition:color .4s}
+.mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:44px;margin-bottom:44px}
+.field{display:grid;grid-template-columns:58px 1fr;gap:4px 12px;margin-bottom:18px;align-items:center}
+.field label{grid-column:1/-1;font-weight:700}
+.field input[type=color]{width:58px;height:50px;padding:3px;border:2px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer}
+.field input[type=text],textarea{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
+.score{font:800 5rem/1 Chart,serif;display:block}
+.see{border:2px solid #cdd3d1;border-radius:8px;padding:30px;display:grid;gap:14px;justify-items:start;align-content:start}
+.see .kit{font-size:28px;padding:.6em 1.4em;border-radius:6px}
+.tips{display:grid;gap:12px}
+.tips button{display:flex;gap:14px;align-items:center;text-align:left}
+.tips i{width:44px;height:32px;border-radius:4px;border:2px solid var(--ink);flex:none;display:grid;place-items:center;font:700 .95rem Text}
+textarea{min-height:150px;resize:vertical;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.scroll{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid #cdd3d1;vertical-align:middle}
+th{border-bottom:3px solid var(--ink)}
+td.n{font-weight:700}
+.pips{display:flex;flex-wrap:wrap;gap:4px}
+.pips i{width:17px;height:17px;border-radius:50%;background:var(--green)}
+.pips i.x{background:none;border:4px solid var(--red)}
+.no{color:var(--red)}
+footer{max-width:1120px;margin:auto;padding:0 28px 60px}
+footer p{max-width:78ch;margin-bottom:12px}
+@media(max-width:760px){body{font-size:17px}.box{padding:30px 18px;border-width:7px;margin:0 8px 40px;box-shadow:0 0 50px 8px #fffef9b0}header .box{padding-block:26px}.about,.mix{grid-template-columns:minmax(0,1fr)}.about{gap:14px}.pair{gap:10px}.pick{padding-top:34px}.pick.bad,.pick.good{padding-top:31px}.chart{gap:14px}.see{padding:20px 16px}.see .kit{font-size:22px}.wall{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hook" aria-hidden="true"></div>
+  <div class="box">
+    <h1><span class="a">Can</span> <span class="b">you read</span> <span class="c">the button?</span></h1>
+    <div class="duo" aria-hidden="true"></div>
+    <p class="d">Around @@BADSHARE@@ in 100 are too faint for a typical eighty year old.</p>
+    <p class="e">I measured @@ALL@@ buttons from @@KITS@@ of the kits people build websites with.</p>
+  </div>
+</header>
+<main>
+<section class="box">
+  <h2>Which one’s too faint?</h2>
+  <p class="lead">Two real buttons, about the same colour. One is easy enough for most people to read. One isn’t.</p>
+  <div class="pair" id="pair"></div>
+  <div class="turn"><p id="say" aria-live="polite">Pick one.</p><button class="ui go" id="next" hidden>Next pair</button></div>
+</section>
+<section class="box">
+  <h2>Now the whole chart</h2>
+  <p class="lead">Easiest at the top. Borrow somebody else’s eyes and see which ones go.</p>
+  <div class="eyes" id="eyes" role="group" aria-label="Whose eyes"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="chart" id="chart"></div>
+  <div class="about" id="about" aria-live="polite"><p>Tap any button to see where it’s from and how to fix it.</p></div>
+</section>
+<section class="box">
+  <h2>It’s the white writing</h2>
+  <p class="lead">All @@BAD@@ faint ones have white writing, or close to it, on something bright. Turn it black and every one of them can be read.</p>
+  <div class="wall" id="wall"></div>
+  <button class="ui go" id="swap" aria-pressed="false">Turn the writing black</button>
+</section>
+<section class="box">
+  <h2>Test your colours</h2>
+  <div class="mix">
+    <div>
+      <div class="field"><label for="t1">Writing</label><input type="color" id="c1" value="#ffffff" aria-label="Pick the writing colour"><input type="text" id="t1" value="#ffffff" spellcheck="false"></div>
+      <div class="field"><label for="t2">Behind it</label><input type="color" id="c2" value="#f5821f" aria-label="Pick the background colour"><input type="text" id="t2" value="#f5821f" spellcheck="false"></div>
+      <div><span class="score" id="score"></span><p id="means" aria-live="polite"></p></div>
+    </div>
+    <div class="see" id="see"></div>
+  </div>
+  <h3>Or test a whole website’s styles</h3>
+  <p class="lead">Paste a CSS file. It finds every rule that sets both a writing colour and a background, and nothing leaves your computer.</p>
+  <textarea id="css" aria-label="Your CSS" spellcheck="false" placeholder=".buy { color: white; background: #f5821f; }"></textarea>
+  <div class="row"><button class="ui go" id="check">Test it</button><button class="ui" id="open">Open a file</button><input type="file" id="file" accept=".css,text/css,text/plain" hidden><button class="ui" id="save" hidden>Download the list</button><span id="told" aria-live="polite"></span></div>
+  <div class="scroll"><table id="list" hidden><thead><tr><th>Where</th><th>Looks like</th><th>Contrast</th><th>Writing that works</th><th>Background that works</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="box">
+  <h2>Kit by kit</h2>
+  <p class="lead">@@CLEAN@@ of the @@KITS@@ got every button right. A dot is a button, and a ring is one that’s too faint.</p>
+  <div class="scroll"><table><thead><tr><th>Kit</th><th>Version</th><th>Buttons</th><th>Too faint</th></tr></thead><tbody id="kits"></tbody></table></div>
+</section>
+</main>
+<footer>
+  <p>Contrast runs from 1, where you can’t see it, to 21, which is black on white. The rule nearly every accessibility law uses asks for 4.5. The W3C, who wrote it, say 3 is enough for good eyesight, 4.5 makes up for what eyes have usually lost by around 80, and 7 is for people who see much less than that.</p>
+  <p>I drew each kit’s own buttons in a real browser, in the exact versions listed, and read the colours off the screen. Only filled and outlined buttons are here, not links, and not what happens when you point at one. Kits change, and most let you pick your own colours, so this is about what you get if you don’t. One of the @@BAD@@ misses by less than a hundredth.</p>
+  <p>The blur is only to show which ones go. It isn’t what anyone’s eyesight looks like. The lettering is Rokkitt and Schibsted Grotesk.</p>
+</footer>
+<script>
+const DATA=@@DATA@@,ROUNDS=@@ROUNDS@@,VERSIONS=@@VERSIONS@@;
+@@CODE@@
+</script>
+</body>
+</html>

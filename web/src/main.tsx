@@ -76,16 +76,16 @@ type Save = {
 };
 
 const names: Record<string, string> = {
-  keyboard: "Keyboard operation",
-  focus: "Focus visibility and order",
-  names: "Accessible names and semantics",
-  reflow: "Reflow and text enlargement",
-  "color-cues": "Information beyond color",
+  keyboard: "Works without a mouse",
+  focus: "You can see where you are",
+  names: "Makes sense read out loud",
+  reflow: "Still works zoomed in",
+  "color-cues": "Doesn’t rely on colour alone",
 };
 const outcomes = {
-  meets_ratio: "Meets ratio",
-  below_ratio: "Below ratio",
-  not_applicable: "Declared inactive",
+  meets_ratio: "Readable",
+  below_ratio: "Too faint",
+  not_applicable: "Switched off, so it doesn’t count",
 };
 const rgba = (v: number[]) =>
   `rgb(${v
@@ -168,12 +168,12 @@ function App() {
   const [comparison, setComparison] = useState<Revision | null>(null);
   const [history, setHistory] = useState<History[]>([]);
   const [selected, setSelected] = useState("body-dark");
-  const [view, setView] = useState("Specimen");
+  const [view, setView] = useState("Look at it");
   const [tokenName, setTokenName] = useState("color.white");
   const [tokenInput, setTokenInput] = useState("");
   const [query, setQuery] = useState("");
   const [note, setNote] = useState("");
-  const [message, setMessage] = useState("Loading saved review…");
+  const [message, setMessage] = useState("Opening what you saved…");
   const [error, setError] = useState("");
   const [analyzing, setAnalyzing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -203,10 +203,10 @@ function App() {
       setSelected(current.document.pairs[0].id);
       setTokenName(Object.keys(current.document.tokens)[0]);
       setNote("");
-      setMessage(`Saved revision ${current.revision} loaded.`);
+      setMessage(`Opened save number ${current.revision}.`);
     } catch (e) {
       setError(errorText(e));
-      setMessage("Review could not load. Retry loading the saved revision.");
+      setMessage("It couldn’t open. Try again.");
     } finally {
       setLoading(false);
     }
@@ -291,7 +291,7 @@ function App() {
     setAnalyzing(true);
     setDoc(next);
     setMessage(
-      "Unsaved draft. Analysis updates from the declared token values.",
+      "Not saved yet.",
     );
   }
   function updatePair(value: Partial<Pair>) {
@@ -310,7 +310,7 @@ function App() {
       });
     } catch {
       setError(
-        "Enter a hex color, {token.alias}, or the supported sRGB JSON object.",
+        "Type a colour like #1f497a, or the name of another colour in curly brackets.",
       );
     }
   }
@@ -340,7 +340,7 @@ function App() {
       pending.current = null;
       setNote("");
       setMessage(
-        `Revision ${result.revision} ${result.replayed ? "recovered from the identical save receipt" : "saved"}.`,
+        `Saved as number ${result.revision}.`,
       );
     } catch (e) {
       setError(errorText(e));
@@ -355,7 +355,7 @@ function App() {
     try {
       if (file.size > 400000)
         throw new Error(
-          "Import is limited to 400 KB before JSON transport escaping.",
+          "That file is too big. 400 KB is the limit.",
         );
       const source_text = new TextDecoder("utf-8", { fatal: true }).decode(
         await file.arrayBuffer(),
@@ -369,7 +369,7 @@ function App() {
       setSelected(result.document.pairs[0].id);
       setTokenName(Object.keys(result.document.tokens)[0]);
       setMessage(
-        "Imported as an unsaved draft. Manual checks were not inferred.",
+        "Opened. It isn’t saved yet.",
       );
     } catch (e) {
       setError(errorText(e));
@@ -402,23 +402,21 @@ function App() {
   return (
     <>
       <a className="skip" href="#review-content">
-        Skip to review
+        Skip to the colours
       </a>
       <header className="masthead">
         <a href="/" className="wordmark">
-          Palette<span>Proof</span>
+          Colour check
         </a>
-        <span className="project-label">COLOR TOKEN REVIEW</span>
         <div className="header-actions">
           <button onClick={() => sourceDialog.current?.showModal()}>
-            Source & scope
+            About the data
           </button>
-          <a href="/graph/">Graph tool</a>
           <button
             disabled={!doc || busy}
             onClick={() => upload.current?.click()}
           >
-            Import JSON
+            Open a file
           </button>
           <input
             ref={upload}
@@ -431,57 +429,52 @@ function App() {
       </header>
       <div className="status-line">
         <p role="status">
-          {analyzing ? "Analyzing the current draft…" : message}
+          {analyzing ? "Working it out…" : message}
         </p>
         <button disabled={busy} onClick={() => void reload()}>
-          Reload saved
+          Go back to what I saved
         </button>
       </div>
       {error && (
         <div className="error" role="alert">
-          <strong>Review needs attention</strong>
+          <strong>Something’s wrong</strong>
           <span>{error}</span>
         </div>
       )}
       {!doc || !saved ? (
         <main className="loading">
-          <h1>Token review</h1>
+          <h1>Colour check</h1>
           <p>{message}</p>
         </main>
       ) : (
         <>
           <section className="study-heading">
             <div>
-              <p className="eyebrow">
-                {report?.published_tokens_unchanged.length
-                  ? `GC PUBLISHED MATCHES · ${report.published_tokens_unchanged.length} TOKENS`
-                  : "LOCAL COLOR STUDY"}
-              </p>
               <h1>
-                Color
+                Will people
                 <br />
-                <em>combinations.</em>
+                be able to read it?
               </h1>
             </div>
             <div className="study-meta">
               <strong>
                 {doc.pairs.length}
-                <span>declared contexts</span>
+                <span>places it’s used</span>
               </strong>
               <p>
-                {Object.keys(doc.tokens).length} tokens · revision{" "}
+                {Object.keys(doc.tokens).length} colours, save number{" "}
                 {saved.revision}
                 <br />
-                {dirty ? "Unsaved changes" : "Saved study"}
+                {dirty ? "Not saved yet" : "Saved"}
               </p>
             </div>
           </section>
-          <nav className="view-tabs" aria-label="Review workspace">
+          <nav className="view-tabs" aria-label="What to look at">
             {[
-              "Specimen",
-              "Token matrix",
-              "Manual review",
-              "Revision history",
+              "Look at it",
+              "The colours",
+              "Other checks",
+              "What was saved",
             ].map((name) => (
               <button
                 key={name}
@@ -499,9 +492,9 @@ function App() {
             }
             tabIndex={-1}
           >
-            <aside className="contexts" aria-label="Declared usage contexts">
+            <aside className="contexts" aria-label="Places it’s used">
               <div className="rail-title">
-                <h2>Contexts</h2>
+                <h2>Where it’s used</h2>
                 <span>{doc.pairs.length}</span>
               </div>
               {doc.pairs.map((p) => {
@@ -514,7 +507,7 @@ function App() {
                     key={p.id}
                     onClick={() => {
                       setSelected(p.id);
-                      setView("Specimen");
+                      setView("Look at it");
                     }}
                     aria-pressed={p.id === pair?.id}
                   >
@@ -538,20 +531,19 @@ function App() {
                       <strong>{p.label}</strong>
                       <small>
                         {p.kind === "text"
-                          ? `${p.font_size} px / ${p.font_weight}`
-                          : "Essential boundary"}{" "}
-                        · {p.level}
+                          ? `Text, ${p.font_size} px`
+                          : "An outline"}
                       </small>
                     </span>
                     <span className={"context-ratio " + (f?.outcome ?? "")}>
                       {f ? f.ratio.toFixed(2) : "—"}
                       <small>
                         {f?.outcome === "below_ratio"
-                          ? "Below"
+                          ? "Too faint"
                           : f?.outcome === "not_applicable"
-                            ? "Inactive"
+                            ? "Off"
                             : f
-                              ? "Meets"
+                              ? "OK"
                               : ""}
                       </small>
                     </span>
@@ -560,18 +552,14 @@ function App() {
               })}
             </aside>
             <section className="review-pane" aria-busy={analyzing}>
-              {view === "Specimen" && pair && (
+              {view === "Look at it" && pair && (
                 <>
                   <div className="pane-title">
                     <div>
-                      <p className="eyebrow">
-                        DECLARED {pair.kind === "text" ? "TEXT" : "BOUNDARY"}{" "}
-                        CONTEXT
-                      </p>
                       <h2>{pair.label}</h2>
                     </div>
                     <span className="criterion">
-                      SC {finding?.criterion ?? "—"}
+                      Rule {finding?.criterion ?? "—"}
                     </span>
                   </div>
                   {finding ? (
@@ -585,7 +573,7 @@ function App() {
                         }}
                       >
                         <div className="specimen-mark" aria-hidden="true">
-                          Aa<span>09</span>
+                          Aa
                         </div>
                         <p
                           className="specimen-copy"
@@ -598,10 +586,10 @@ function App() {
                         </p>
                         {pair.kind === "boundary" ? (
                           <label className="boundary-demo">
-                            Account reference
+                            Your name
                             <input
-                              aria-label="Boundary specimen account reference"
-                              placeholder="Example input"
+                              aria-label="Example box"
+                              placeholder="Type here"
                               style={{
                                 borderColor: rgba(finding.effective_foreground),
                               }}
@@ -617,107 +605,96 @@ function App() {
                             }}
                             onClick={() =>
                               setMessage(
-                                "Specimen button activated. Record keyboard/focus observations under Manual review.",
+                                "That button works. Try reaching it with the Tab key.",
                               )
                             }
                           >
                             Continue
                           </button>
                         )}
-                        <span className="specimen-caption">
-                          Declared colors · not a screenshot audit
-                        </span>
                       </div>
                       <div className={"ratio-strip " + finding.outcome}>
                         <div className="ratio">
                           <strong>{finding.ratio.toFixed(2)}</strong>
-                          <span>: 1</span>
                         </div>
                         <div>
                           <strong>{outcomes[finding.outcome]}</strong>
                           <p>
                             {finding.outcome === "not_applicable"
-                              ? "Exemption is a user declaration; verify that this control is actually inactive."
-                              : `${finding.minimum}:1 target · ${pair.kind === "boundary" ? "declared essential boundary" : finding.large_text ? "large text" : "normal text"}`}
+                              ? "Buttons that can’t be pressed are let off. Check that’s true of this one."
+                              : `Needs ${finding.minimum}, because it’s ${pair.kind === "boundary" ? "an outline" : finding.large_text ? "big text" : "normal text"}.`}
                           </p>
                         </div>
                       </div>
                       <details className="calculation">
-                        <summary>Calculation and dependency trace</summary>
+                        <summary>How it’s worked out</summary>
                         <dl>
                           <div>
-                            <dt>Unrounded ratio</dt>
+                            <dt>Exact number</dt>
                             <dd>{finding.ratio.toPrecision(16)}</dd>
                           </div>
                           <div>
-                            <dt>Foreground chain</dt>
+                            <dt>Text colour</dt>
                             <dd>{finding.foreground_chain.join(" / ")}</dd>
                           </div>
                           <div>
-                            <dt>Background chain</dt>
+                            <dt>Background</dt>
                             <dd>{finding.background_chain.join(" / ")}</dd>
                           </div>
                           <div>
-                            <dt>Canvas</dt>
+                            <dt>Behind that</dt>
                             <dd>{colorText(pair.canvas)}</dd>
                           </div>
                           <div>
-                            <dt>Compared revision</dt>
+                            <dt>Before</dt>
                             <dd>
-                              {comparison?.revision} ·{" "}
+                              Save number {comparison?.revision}:{" "}
                               {previous
-                                ? previous.ratio.toFixed(4) + ":1"
-                                : "new context"}
+                                ? previous.ratio.toFixed(2)
+                                : "not there"}
                             </dd>
                           </div>
                         </dl>
                         <p>
-                          Source-over compositing uses encoded sRGB channels.
-                          Luminance is then calculated from linearized channels.
-                          Decisions use the full ratio; display rounding never
-                          changes the result.
+                          See-through colours are laid over what’s behind them first. Then
+                          it’s the official contrast sum, from 1 to 21, never rounded
+                          before deciding.
                         </p>
                       </details>
                     </>
                   ) : (
                     <div className="invalid-specimen">
                       {analyzing
-                        ? "Analyzing the current draft…"
-                        : "Correct the draft to calculate a specimen. No previous result is presented as current."}
+                        ? "Working it out…"
+                        : "Fix the colours and it’ll show here."}
                     </div>
                   )}
                   <div className="scope-line">
-                    Contrast is one part of accessibility. Keyboard use, focus,
-                    names, reflow and non-color cues require separate review.
+                    Colour is one part of it. See Other checks for the rest.
                   </div>
                 </>
               )}
-              {view === "Token matrix" && (
+              {view === "The colours" && (
                 <>
                   <div className="pane-title">
                     <div>
-                      <p className="eyebrow">
-                        PUBLISHED VALUES + DRAFT CHANGES
-                      </p>
-                      <h2>Token relationships</h2>
+                      <h2>Every colour</h2>
                     </div>
                   </div>
                   <p className="view-note">
-                    Select a token to edit its value. Aliases retain their
-                    dependency chain. A matching published value is not an
-                    approval of every usage.
+                    Pick one to change it. Some colours are set to follow another, so
+                    one change can move several.
                   </p>
                   {report && (
                     <div className="matrix-wrap">
                       <table className="matrix">
                         <caption>
-                          Foreground rows / background columns · ratios on
-                          canvas {report.matrix.canvas}. No usage-role verdict
-                          inferred.
+                          Text down the side, background along the top, contrast where they
+                          meet.
                         </caption>
                         <thead>
                           <tr>
-                            <th>Foreground</th>
+                            <th>Text</th>
                             {report.matrix.tokens.map((name) => (
                               <th key={name}>{name}</th>
                             ))}
@@ -742,23 +719,23 @@ function App() {
                     </div>
                   )}
                   <label className="search-label">
-                    Find a token
+                    Find a colour
                     <input
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="text, blue, focus…"
+                      placeholder="blue"
                     />
                   </label>
                   <div className="token-table-wrap">
                     <table className="token-table">
                       <caption>
-                        Resolved color tokens and exact source matching
+                        Every colour, and whether it’s still the published one
                       </caption>
                       <thead>
                         <tr>
-                          <th>Token</th>
-                          <th>Value or alias</th>
-                          <th>Source</th>
+                          <th>Colour</th>
+                          <th>Set to</th>
+                          <th>Changed?</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -786,14 +763,14 @@ function App() {
                               <td>
                                 {typeof doc.tokens[name].value === "string"
                                   ? String(doc.tokens[name].value)
-                                  : "sRGB object"}
+                                  : "Numbers"}
                               </td>
                               <td>
                                 {report?.published_tokens_unchanged.includes(
                                   name,
                                 )
-                                  ? "Published match"
-                                  : "Authored / changed"}
+                                  ? "No"
+                                  : "Yes, or added here"}
                               </td>
                             </tr>
                           ))}
@@ -802,33 +779,36 @@ function App() {
                   </div>
                 </>
               )}
-              {view === "Manual review" && (
+              {view === "Other checks" && (
                 <>
                   <div className="pane-title">
                     <div>
-                      <p className="eyebrow">
-                        OBSERVATIONS, NOT AUTOMATIC VERDICTS
-                      </p>
-                      <h2>Beyond the ratio</h2>
+                      <h2>Colour isn’t everything</h2>
                     </div>
                   </div>
                   <p className="view-note">
-                    Record what you actually checked, including browser,
-                    viewport and interaction. These five categories are prompts,
-                    not an exhaustive WCAG checklist.
+                    A computer can’t check these. Try each one yourself and write down
+                    what happened.
                   </p>
                   <fieldset disabled={busy} className="manual-checks">
                     {Object.entries(doc.manual).map(([id, item]) => (
                       <section key={id}>
                         <h3>{names[id]}</h3>
                         <Select
-                          label={`${names[id]} outcome`}
+                          label={`${names[id]}: what happened`}
                           value={item.status}
                           options={[
                             "not_assessed",
                             "observed_pass",
                             "observed_issue",
-                          ].map((v) => [v, v.replaceAll("_", " ")])}
+                          ].map((v) => [
+                            v,
+                            {
+                              not_assessed: "Haven’t tried",
+                              observed_pass: "It worked",
+                              observed_issue: "It didn’t",
+                            }[v]!,
+                          ])}
                           onChange={(status) =>
                             update((next) => {
                               next.manual[id].status =
@@ -837,11 +817,11 @@ function App() {
                           }
                         />
                         <label className="field">
-                          <span>Observation and conditions</span>
+                          <span>What you did and saw</span>
                           <textarea
                             value={item.note}
                             maxLength={1200}
-                            placeholder="Describe the actual test and observed result."
+                            placeholder="Tabbed through the form in Chrome"
                             onChange={(e) =>
                               update((next) => {
                                 next.manual[id].note = e.target.value;
@@ -854,40 +834,37 @@ function App() {
                   </fieldset>
                 </>
               )}
-              {view === "Revision history" && (
+              {view === "What was saved" && (
                 <>
                   <div className="pane-title">
                     <div>
-                      <p className="eyebrow">APPEND-ONLY LOCAL RECORDS</p>
-                      <h2>Saved decisions</h2>
+                      <h2>What was saved</h2>
                     </div>
                   </div>
                   <p className="view-note">
-                    Each saved report is bound to its exact input. Comparing a
-                    revision does not replace your draft.
+                    Nothing here is ever changed or thrown away.
                   </p>
                   <ol className="history">
                     {history.map((item) => (
                       <li key={item.revision}>
                         <div>
-                          <strong>Revision {item.revision}</strong>
+                          <strong>Save number {item.revision}</strong>
                           <time>
                             {new Date(item.created_at).toLocaleString()}
                           </time>
                         </div>
                         <p>{item.note}</p>
-                        <code>{item.input_sha256}</code>
                         <div className="history-actions">
                           <button
                             onClick={() => void compare(String(item.revision))}
                           >
-                            Compare this revision
+                            Compare with this one
                           </button>
                           <a
                             href={`/api/revisions/${item.revision}/export`}
                             download
                           >
-                            Download saved report
+                            Download it
                           </a>
                         </div>
                       </li>
@@ -896,41 +873,41 @@ function App() {
                 </>
               )}
             </section>
-            <aside className="inspector" aria-label="Review controls">
+            <aside className="inspector" aria-label="Settings">
               <fieldset disabled={busy}>
-                {view === "Specimen" && pair ? (
+                {view === "Look at it" && pair ? (
                   <>
-                    <h2>Usage settings</h2>
+                    <h2>Change it</h2>
                     <Select
-                      label="Foreground token"
+                      label="Text colour"
                       value={pair.foreground}
                       options={allTokens.map((n) => [n, n])}
                       onChange={(foreground) => updatePair({ foreground })}
                     />
                     <Select
-                      label="Background token"
+                      label="Background"
                       value={pair.background}
                       options={allTokens.map((n) => [n, n])}
                       onChange={(background) => updatePair({ background })}
                     />
                     <div className="two-fields">
                       <Select
-                        label="Declared role"
+                        label="What is it?"
                         value={pair.kind}
                         options={[
                           ["text", "Text"],
-                          ["boundary", "Boundary"],
+                          ["boundary", "An outline"],
                         ]}
                         onChange={(kind) =>
                           updatePair({ kind: kind as Pair["kind"] })
                         }
                       />
                       <Select
-                        label="Text target"
+                        label="How strict?"
                         value={pair.level}
                         options={[
-                          ["AA", "AA ratio"],
-                          ["AAA", "AAA ratio"],
+                          ["AA", "Normal (AA)"],
+                          ["AAA", "Strict (AAA)"],
                         ]}
                         onChange={(level) =>
                           updatePair({ level: level as Pair["level"] })
@@ -939,7 +916,7 @@ function App() {
                     </div>
                     <div className="two-fields">
                       <label className="field">
-                        <span>Size · CSS px</span>
+                        <span>Size in pixels</span>
                         <input
                           type="number"
                           min={1}
@@ -952,7 +929,7 @@ function App() {
                         />
                       </label>
                       <label className="field">
-                        <span>Weight</span>
+                        <span>Boldness</span>
                         <input
                           type="number"
                           min={100}
@@ -966,7 +943,7 @@ function App() {
                       </label>
                     </div>
                     <label className="field">
-                      <span>Opaque canvas</span>
+                      <span>What’s behind the background</span>
                       <input
                         value={colorText(pair.canvas)}
                         onChange={(e) =>
@@ -984,14 +961,14 @@ function App() {
                           updatePair({ inactive: e.target.checked })
                         }
                       />
-                      Declared inactive control
+                      It can’t be pressed
                     </label>
                   </>
                 ) : (
                   <>
-                    <h2>Edit a token</h2>
+                    <h2>Change a colour</h2>
                     <Select
-                      label="Token"
+                      label="Which one?"
                       value={
                         Object.hasOwn(doc.tokens, tokenName)
                           ? tokenName
@@ -1001,7 +978,7 @@ function App() {
                       onChange={setTokenName}
                     />
                     <label className="field">
-                      <span>Value or alias</span>
+                      <span>Set it to</span>
                       <input
                         value={tokenInput}
                         onChange={(e) => setTokenInput(e.target.value)}
@@ -1013,44 +990,44 @@ function App() {
                       onClick={editToken}
                       disabled={!Object.hasOwn(doc.tokens, tokenName)}
                     >
-                      Apply to draft
+                      Try it
                     </button>
                     <p className="field-note">
-                      Hex, {"{token.path}"}, or an sRGB color object. Alpha is
-                      composited over the declared canvas.
+                      A colour like #1f497a, or another colour’s name in curly
+                      brackets.
                     </p>
                   </>
                 )}
                 <div className="impact">
                   <Select
-                    label="Compare against"
+                    label="Compare with"
                     value={String(comparison?.revision ?? saved.revision)}
                     options={history.map((r) => [
                       String(r.revision),
-                      `Revision ${r.revision}`,
+                      `Save number ${r.revision}`,
                     ])}
                     onChange={(v) => void compare(v)}
                   />
-                  <h3>{impacts.length} changed contexts</h3>
+                  <h3>{impacts.length} places changed</h3>
                   <ul>
                     {impacts.slice(0, 6).map((p) => (
                       <li key={p.id}>
                         <span>
                           {doc.pairs.find((v) => v.id === p.id)?.label}
                         </span>
-                        <strong>{p.ratio.toFixed(2)}:1</strong>
+                        <strong>{p.ratio.toFixed(2)}</strong>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="save-box">
                   <label className="field">
-                    <span>Revision note</span>
+                    <span>Why?</span>
                     <textarea
                       value={note}
                       maxLength={500}
                       onChange={(e) => setNote(e.target.value)}
-                      placeholder="What changed, and why?"
+                      placeholder="Links were hard to see"
                     />
                   </label>
                   <button
@@ -1060,67 +1037,49 @@ function App() {
                     }
                     onClick={() => void save()}
                   >
-                    {saving ? "Saving revision…" : "Save revision"}
+                    {saving ? "Saving…" : "Save"}
                   </button>
                   <button onClick={exportDraft} disabled={!report || analyzing}>
-                    Export study JSON
+                    Download
                   </button>
                   <p className="field-note">
-                    Local SQLite history. Unsaved drafts are not retained after
-                    reload.
+                    It stays on this computer.
                   </p>
                 </div>
               </fieldset>
             </aside>
           </main>
-          <footer>
-            <span>Uniform sRGB contexts · WCAG 2.2 contrast formulas</span>
-            <code>
-              {report ? report.input_sha256.slice(0, 20) : "Unvalidated draft"}
-            </code>
-            <span>Manual assessment remains separate</span>
-          </footer>
         </>
       )}
       <dialog ref={sourceDialog} aria-labelledby="source-title">
         <div className="dialog-head">
-          <h2 id="source-title">Source & scope</h2>
+          <h2 id="source-title">About the data</h2>
           <button onClick={() => sourceDialog.current?.close()}>Close</button>
         </div>
         <p>
-          The 134 published colors and aliases come from the Canadian Digital
-          Service’s GC Design System tokens, version 1.6.0, pinned commit{" "}
-          <code>0449b1744d12bf83</code>, under MIT. Two transparency fixtures
-          and all 18 usage relationships were authored for this study. They are
-          not official GC components or findings about deployed government
-          services.
+          The 134 colours are the ones the Government of Canada publishes for
+          its websites, version 1.6.0, free to use under the MIT licence. I made
+          up the 18 places they’re used and added two see-through colours, so
+          nothing here says a government website is hard to read.
         </p>
         <p>
-          Only flat, uniform sRGB colors are supported. No images, gradients,
-          blending modes, wide-gamut colors, font rasterization or automatic
-          page inspection. The boundary target covers declared essential visual
-          information; it does not test focus area, occlusion or complete
-          component semantics.
-        </p>
-        <p>
-          Imports support this review schema or a bounded DTCG 2025.10
-          color-token subset: nested groups, inherited color type, whole-token
-          aliases and numeric sRGB objects. Unsupported constructs fail
-          explicitly.
+          It only does flat colours. Not photos, fades or fonts. It can open a
+          file you downloaded here, or a colour file in the DTCG format that
+          design tools export.
         </p>
         <a
           href="https://design-system.canada.ca/en/styles/colour/"
           target="_blank"
           rel="noreferrer"
         >
-          Official GC color guidance
+          The colours, from the people who made them
         </a>
         <a
           href="https://www.w3.org/TR/WCAG22/"
           target="_blank"
           rel="noreferrer"
         >
-          WCAG 2.2 Recommendation
+          The contrast rule (WCAG 2.2)
         </a>
       </dialog>
     </>

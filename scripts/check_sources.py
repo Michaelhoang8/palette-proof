@@ -25,13 +25,8 @@ def main():
     source = json.loads(
         (ROOT / "sources/gcds/manifest.json").read_text(encoding="utf-8")
     )
-    fonts = json.loads(
-        (ROOT / "web/public/fonts/sources.json").read_text(encoding="utf-8")
-    )
     for item in source["files"]:
         verify((ROOT / item["path"]).read_bytes(), item)
-    for item in fonts["files"]:
-        verify((ROOT / "web/public/fonts" / item["path"]).read_bytes(), item)
     if args.download_to:
         target = args.download_to.resolve()
         if target.exists():
@@ -58,7 +53,6 @@ def main():
         json.dumps(
             {
                 "verified_source_files": len(source["files"]),
-                "verified_font_files": len(fonts["files"]),
                 "downloaded": str(args.download_to) if args.download_to else None,
             }
         )
